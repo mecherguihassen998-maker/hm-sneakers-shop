@@ -1,0 +1,213 @@
+/* ==========================================================================
+   HM Sneakers Shop — design tokens
+   World: "The Tech Pack" (footwear factory specification sheets), warm.
+   Palette: putty, black & teal (taste-skill deal putty-black-teal, AA-checked).
+   Type: Mona Sans (display + text, width axis) + Martian Mono (spec data).
+   Phase 4 moves this file to src/styles/_tokens.scss unchanged.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour: grounds ------------------------------------------- */
+  --c-ground: #dedad3;        /* warm putty, like drafting card */
+  --c-surface: #d3cec6;       /* recessed panels, spec tables */
+  --c-raised: #ebe8e2;        /* cards, inputs, sheets that sit above */
+  --c-ink: #0a0a0a;           /* 14.2:1 on ground */
+  --c-muted: #55514b;         /* secondary text, 5.7:1 ground / 5.0:1 surface */
+  --c-faint: #77736c;         /* decorative and UI strokes only (3.4:1), never text */
+  --c-line: rgb(10 10 10 / 0.14);      /* hairlines, spec-table rules */
+  --c-line-strong: rgb(10 10 10 / 0.32);
+
+  /* ---------- Colour: action (the one reserved accent) ------------------ */
+  --c-action: #256f82;        /* filled buttons; white text 5.25:1 */
+  --c-action-hover: #1f6274;
+  --c-action-press: #1a5262;
+  --c-on-action: #ffffff;
+  --c-accent-text: #1d5c6d;   /* teal used AS text or links: 5.4:1 ground, 4.8:1 surface */
+  --c-accent-wash: rgb(37 111 130 / 0.10); /* active row, current checkout step */
+
+  /* ---------- Colour: inverse band (one brand band per page) ------------ */
+  --c-inv-ground: #0a0a0a;
+  --c-inv-surface: #151515;
+  --c-inv-ink: #dedad3;
+  --c-inv-muted: #a19e98;     /* 7.4:1 on #0a0a0a */
+
+  /* ---------- Colour: semantic (kept apart from the teal) --------------- */
+  --c-error: #9b2218;         /* 5.7:1 ground */
+  --c-error-wash: rgb(155 34 24 / 0.08);
+  --c-success: #2a5f34;       /* 5.4:1 ground */
+  --c-success-wash: rgb(42 95 52 / 0.10);
+  --c-warning: #6e4700;       /* 5.9:1 ground */
+  --c-warning-wash: rgb(110 71 0 / 0.10);
+
+  --c-focus: #1d5c6d;         /* focus ring colour, 3:1+ against every ground */
+  --c-selection: rgb(37 111 130 / 0.24);
+
+  /* ---------- Typography: families -------------------------------------- */
+  --font-display: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-text: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-spec: "Martian Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+  /* ---------- Typography: scale (size / leading / tracking / width) -----
+     Tracking and leading are size-specific (apple-design, web-typography):
+     large type tightens, small type opens up. Display capped at 6rem and
+     tracking floored at -0.04em (impeccable craft floor wins over
+     top-design's 10:1); presence comes from the 112% width axis instead. */
+  --t-display-xl: clamp(3rem, 1.55rem + 5vw, 6rem);
+  --lh-display-xl: 0.92;
+  --tr-display-xl: -0.04em;
+  --wd-display-xl: 112%;
+
+  --t-display: clamp(2.5rem, 1.7rem + 2.8vw, 4.5rem);
+  --lh-display: 0.96;
+  --tr-display: -0.035em;
+  --wd-display: 108%;
+
+  --t-h2: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
+  --lh-h2: 1.04;
+  --tr-h2: -0.028em;
+  --wd-h2: 104%;
+
+  --t-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --lh-h3: 1.15;
+  --tr-h3: -0.015em;
+
+  --t-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --lh-lead: 1.5;
+  --tr-lead: -0.005em;
+
+  --t-body: 1.0625rem;        /* 17px */
+  --lh-body: 1.6;
+  --tr-body: 0;
+
+  --t-small: 0.875rem;        /* 14px */
+  --lh-small: 1.45;
+  --tr-small: 0.005em;
+
+  --t-spec: 0.75rem;          /* 12px Martian Mono, uppercase spec labels */
+  --lh-spec: 1.4;
+  --tr-spec: 0.04em;
+  --wd-spec: 87.5%;
+
+  --t-micro: 0.6875rem;       /* 11px, series numbers, legal */
+  --tr-micro: 0.06em;
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-strong: 600;
+  --measure: 62ch;
+
+  /* ---------- Spacing (4px base, refactoring-ui) ----------------------- */
+  --s-1: 0.25rem;  /* 4 */
+  --s-2: 0.5rem;   /* 8 */
+  --s-3: 0.75rem;  /* 12 */
+  --s-4: 1rem;     /* 16 */
+  --s-5: 1.5rem;   /* 24 */
+  --s-6: 2rem;     /* 32 */
+  --s-7: 3rem;     /* 48 */
+  --s-8: 4rem;     /* 64 */
+  --s-9: 6rem;     /* 96 */
+  --s-10: 8rem;    /* 128 */
+  --s-11: 10rem;   /* 160 */
+  --section-y: clamp(var(--s-8), 4rem + 6vw, var(--s-11));
+
+  /* ---------- Layout ----------------------------------------------------- */
+  --wrap: 1320px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --grid-cols: 12;
+  --grid-gap: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  --header-h: 64px;
+  --banner-h: 32px;
+  --tap: 44px;                /* minimum target */
+
+  /* ---------- Radius (soft but technical: a spec sheet has few curves) -- */
+  --r-xs: 2px;                /* chips, status ticks */
+  --r-sm: 6px;                /* buttons, inputs */
+  --r-md: 10px;               /* cards, product frames */
+  --r-lg: 18px;               /* cart drawer, payment sheet */
+  --r-pill: 999px;            /* quantity stepper, cart counter */
+
+  /* ---------- Elevation (two-part, warm-tinted shadows) ----------------- */
+  --sh-1: 0 1px 1px rgb(40 30 20 / 0.06), 0 1px 3px rgb(40 30 20 / 0.06);
+  --sh-2: 0 1px 2px rgb(40 30 20 / 0.08), 0 6px 16px -4px rgb(40 30 20 / 0.12);
+  --sh-3: 0 2px 4px rgb(40 30 20 / 0.08), 0 18px 40px -12px rgb(40 30 20 / 0.22);
+  --sh-4: 0 4px 8px rgb(40 30 20 / 0.10), 0 32px 72px -16px rgb(40 30 20 / 0.32);
+
+  /* ---------- Materials (apple-design: translucency = hierarchy) --------
+     Bigger surface = thicker material. Never stack light glass on light glass. */
+  --mat-header-bg: rgb(222 218 211 / 0.72);
+  --mat-header-filter: blur(20px) saturate(160%);
+  --mat-header-edge: rgb(10 10 10 / 0.08);   /* scroll-edge, shown only when content is under */
+  --mat-drawer-bg: rgb(235 232 226 / 0.84);
+  --mat-drawer-filter: blur(36px) saturate(170%);
+  --mat-drawer-edge: rgb(255 255 255 / 0.5); /* bright top edge, light catching the material */
+  --scrim: rgb(10 10 10 / 0.32);
+
+  /* ---------- Motion: easing (custom curves only, top-design) ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);     /* entrances */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);    /* UI state changes */
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1); /* route-level moves */
+  --ease-exit: cubic-bezier(0.5, 0, 0.75, 0);         /* leaving, faster than entering */
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);           /* pointer-down feedback */
+
+  --dur-press: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+  --dur-enter: 720ms;
+  --stagger: 60ms;
+
+  /* ---------- Motion: springs (read by Motion in JS; see motion.tokens.ts)
+     Apple: critically damped by default, bounce only after a gesture
+     carried momentum. Values are Motion's { bounce, duration } API. */
+  --spring-default: 0 0.4;    /* bounce, duration(s): reposition, shared element */
+  --spring-snappy: 0 0.3;     /* popovers, steppers, chips */
+  --spring-drawer: 0.2 0.3;   /* drawer release after a flick */
+  --spring-bump: 0.35 0.35;   /* cart counter bump on add */
+  --press-scale: 0.97;
+
+  /* ---------- Layers ----------------------------------------------------- */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-banner: 25;
+  --z-scrim: 40;
+  --z-drawer: 50;
+  --z-toast: 60;
+  --z-flight: 70;             /* the image flying into the cart */
+}
+
+/* ---------- Accessibility variants ------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* springs and slides become short cross-fades; no overshoot anywhere */
+    --dur-press: 0ms;
+    --dur-base: 160ms;
+    --dur-slow: 200ms;
+    --dur-enter: 200ms;
+    --stagger: 0ms;
+    --spring-drawer: 0 0.2;
+    --spring-bump: 0 0.2;
+    --press-scale: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --mat-header-bg: var(--c-ground);
+    --mat-header-filter: none;
+    --mat-drawer-bg: var(--c-raised);
+    --mat-drawer-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --c-muted: #3a3732;
+    --c-line: rgb(10 10 10 / 0.45);
+    --mat-header-bg: var(--c-ground);
+    --mat-header-filter: none;
+    --mat-drawer-bg: var(--c-raised);
+    --mat-drawer-filter: none;
+  }
+}

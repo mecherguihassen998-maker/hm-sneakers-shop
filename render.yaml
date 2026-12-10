@@ -1,0 +1,38 @@
+# Blueprint Render : un site statique. Pas de serveur ni de base : tout tourne dans le
+# navigateur (catalogue dans le code, panier et commandes dans le localStorage).
+services:
+  - type: web
+    name: hm-sneakers-shop
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist/hm-sneakers-shop/browser
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    # Application à page unique : toute adresse inconnue (/produit/djerba, /mes-commandes…)
+    # renvoie index.html, puis le routeur Angular affiche la bonne page.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      # Les fichiers construits portent une empreinte dans leur nom : cache d'un an.
+      - path: /*.js
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*.css
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

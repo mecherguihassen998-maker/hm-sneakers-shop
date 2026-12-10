@@ -1,0 +1,66 @@
+<div class="wrap page">
+  @if (commande(); as c) {
+    <app-etapes-commande etape="confirmation" />
+    <div class="page__grille">
+      <div class="message">
+        @switch (c.statut) {
+          @case ('PAYEE') {
+            <h1 class="t-display">Merci, c’est réglé.</h1>
+            <p class="t-lead">Paiement reçu par carte •••• {{ derniersChiffres() }}. Votre paire part de l’atelier
+              sous 24 h.</p>
+          }
+          @case ('A_CONFIRMER') {
+            <h1 class="t-display">Merci, votre commande est enregistrée.</h1>
+            <p class="t-lead">Nous vous appelons au <span class="num">{{ telephone() }}</span> dans la journée pour
+              confirmer. Vous paierez <span class="num">{{ c.total | tnd }}</span> au livreur.</p>
+          }
+          @case ('EXPIREE') {
+            <h1 class="t-display">Session expirée.</h1>
+            <p class="t-lead">Le délai de 15 minutes est dépassé. Votre commande a été annulée et les articles ont
+              été remis en stock.</p>
+          }
+          @case ('ANNULEE') {
+            <h1 class="t-display">Commande annulée.</h1>
+            <p class="t-lead">Les articles ont été remis en stock.</p>
+          }
+          @default {
+            <h1 class="t-display">Votre commande attend son paiement.</h1>
+            <p class="t-lead">Les articles sont réservés jusqu’à {{ c.expireLe | date: 'HH:mm' }}.</p>
+            <a [routerLink]="['/passerelle', c.id]" class="btn btn--large">Reprendre le paiement</a>
+          }
+        }
+        <p class="numero">Commande <strong class="num">{{ c.numero }}</strong></p>
+        <div class="message__actions">
+          <a routerLink="/commandes" class="btn btn--large">Suivre ma commande</a>
+          <a routerLink="/catalogue" class="link">Retour à la collection</a>
+        </div>
+      </div>
+
+      <section class="resume panel" aria-labelledby="resume-titre">
+        <h2 id="resume-titre" class="resume__titre">Récapitulatif</h2>
+        <ul class="resume__lignes" role="list">
+          @for (ligne of c.lignes; track ligne.cle) {
+            <li>
+              <img [src]="ligne.image" alt="" width="56" height="70" />
+              <span>{{ ligne.nom }}@if (ligne.taille) {<span class="muted"> · {{ ligne.taille }}</span>}
+                <span class="muted"> × {{ ligne.quantite }}</span></span>
+              <span class="num">{{ ligne.prixUnitaire * ligne.quantite | tnd }}</span>
+            </li>
+          }
+        </ul>
+        <dl class="resume__infos">
+          <div><dt>Livraison</dt><dd>{{ c.adresse.nomComplet }}<br />{{ c.adresse.adresse }}, {{ c.adresse.ville }}</dd></div>
+          <div><dt>Paiement</dt><dd>{{ c.modePaiement === 'carte' ? 'Carte bancaire' : 'À la livraison' }}</dd></div>
+          <div><dt>Statut</dt><dd>{{ libelles[c.statut] }}</dd></div>
+          <div><dt>Frais de livraison</dt><dd class="num">{{ c.livraison === 0 ? 'Offerte' : (c.livraison | tnd) }}</dd></div>
+          <div class="resume__total"><dt>Total</dt><dd class="num">{{ c.total | tnd }}</dd></div>
+        </dl>
+      </section>
+    </div>
+  } @else {
+    <div class="message">
+      <h1 class="t-display">Cette commande est introuvable.</h1>
+      <a routerLink="/commandes" class="btn btn--large">Voir mes commandes</a>
+    </div>
+  }
+</div>

@@ -1,0 +1,51 @@
+<dialog #dialogue class="tiroir" aria-labelledby="tiroir-titre" (close)="fermer()"
+  (click)="clicSurLeFond($event)">
+  <div #feuille class="tiroir__feuille" (pointerdown)="debutGlisser($event)"
+    (pointermove)="glisser($event)" (pointerup)="finGlisser($event)" (pointercancel)="finGlisser($event)">
+    <div class="tiroir__poignee" aria-hidden="true"></div>
+    <header class="tiroir__entete">
+      <h2 id="tiroir-titre" class="t-h3">Panier (<span class="num">{{ panier.nombreArticles() }}</span>)</h2>
+      <button type="button" class="tiroir__fermer" aria-label="Fermer le panier" (click)="fermer()">
+        <app-icone nom="fermer" />
+      </button>
+    </header>
+
+    @if (panier.estVide()) {
+      <div class="tiroir__vide">
+        <p class="t-h3">Votre panier est vide.</p>
+        <p class="muted">Les séries partent vite. Commencez par les modèles du moment.</p>
+        <button type="button" class="btn" (click)="aller('/catalogue')">Voir la collection</button>
+      </div>
+    } @else {
+      <ul class="tiroir__lignes" role="list">
+        @for (ligne of panier.lignes(); track ligne.cle) {
+          <li class="ligne">
+            <img [src]="ligne.image" alt="" width="80" height="100" />
+            <div class="ligne__texte">
+              <p class="ligne__nom">{{ ligne.nom }}</p>
+              @if (ligne.taille) { <p class="spec muted">Pointure {{ ligne.taille }}</p> }
+              <app-selecteur-quantite [valeur]="ligne.quantite" [min]="0"
+                [max]="panier.maximumPourLigne(ligne.cle)" [libelle]="'Quantité de ' + ligne.nom"
+                (valeurChange)="panier.changerQuantite(ligne.cle, $event)" />
+            </div>
+            <p class="ligne__prix num">{{ ligne.prixUnitaire * ligne.quantite | tnd }}</p>
+          </li>
+        }
+      </ul>
+      <footer class="tiroir__pied">
+        <div class="tiroir__total">
+          <span>Sous-total</span>
+          <span class="num">{{ panier.sousTotal() | tnd }}</span>
+        </div>
+        <p class="t-small muted">
+          @if (panier.livraisonOfferte()) { La livraison est offerte. }
+          @else { Plus que {{ panier.resteAvantLivraisonOfferte() | tnd }} pour la livraison offerte. }
+        </p>
+        <div class="tiroir__actions">
+          <button type="button" class="btn btn--secondary" (click)="aller('/panier')">Voir le panier</button>
+          <button type="button" class="btn" (click)="aller('/commande')">Commander</button>
+        </div>
+      </footer>
+    }
+  </div>
+</dialog>

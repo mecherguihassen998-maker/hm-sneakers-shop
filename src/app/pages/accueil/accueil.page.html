@@ -1,0 +1,141 @@
+<section class="hero" aria-labelledby="hero-titre">
+  <div class="hero__cadre">
+    <img class="hero__photo" src="images/hero/hero-atelier.webp" width="2400" height="1350"
+      alt="Deux sneakers basses en cuir ivoire et semelle gomme posées sur l’établi de l’atelier, près d’une forme en bois et d’une bobine de fil."
+      fetchpriority="high" />
+    <ul class="hero__reperes" role="list" aria-label="Ce que montre la photo">
+      @for (repere of reperesHero; track repere.libelle; let i = $index) {
+        <li class="hero-repere" [class.hero-repere--bas]="repere.vers === 'bas'"
+          [style.left.%]="repere.x" [style.top.%]="repere.y" [style.--longueur]="repere.longueur"
+          [style.--ordre]="i">
+          <span class="hero-repere__point" aria-hidden="true"></span>
+          <span class="hero-repere__trait" aria-hidden="true"></span>
+          <span class="hero-repere__libelle">{{ repere.libelle }}</span>
+        </li>
+      }
+    </ul>
+    <div class="hero__texte wrap">
+      <div class="hero__colonne">
+        <h1 id="hero-titre" class="t-display-xl hero__titre">La rue, avec le soin de l’atelier.</h1>
+        <p class="t-lead hero__sous-titre">Des sneakers dessinées à Tunis, cousues en séries numérotées,
+          en cuir tanné en Tunisie.</p>
+        <div class="hero__actions">
+          <a routerLink="/catalogue" class="btn btn--large">Voir la collection</a>
+          <a routerLink="/produit/bab-bhar" fragment="fiche-matieres" class="btn btn--secondary btn--large hero__secondaire">Lire la fiche matières</a>
+        </div>
+        <div class="title-block hero__cartouche" aria-label="Modèle en photo : Bab Bhar, série 01 sur 120">
+          <div><span>Modèle</span><strong>Bab Bhar</strong></div>
+          <div><span>Série</span><strong>01 / 120</strong></div>
+          <div><span>Réf.</span><strong>HM-S01-IV</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section moment" aria-labelledby="moment-titre">
+  <div class="wrap">
+    <header class="tete-section">
+      <div>
+        <h2 id="moment-titre" class="t-h2">Les modèles du moment</h2>
+        <p class="t-lead">Trois paires sorties de l’atelier cette saison. Quand une série est vendue, elle ne
+          revient pas.</p>
+      </div>
+      <a routerLink="/catalogue" class="link">Toute la collection <app-icone nom="fleche" [taille]="18" /></a>
+    </header>
+    <ul class="moment__grille" role="list">
+      @for (produit of modelesDuMoment; track produit.id) {
+        <li><app-carte-produit [produit]="produit" (ajouter)="ajouter($event)" /></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="probleme" aria-labelledby="probleme-titre">
+  <div class="wrap probleme__grille">
+    <div class="probleme__texte">
+      <h2 id="probleme-titre" class="t-h2">Une bonne paire ne devrait pas durer une saison.</h2>
+      <p class="t-lead">On connaît ça : une paire achetée cher, portée par la moitié de la ville, qui se déforme
+        au bout de six mois. Nous avons fait l’inverse. Peu de modèles, des matières que l’on peut nommer, des
+        semelles que l’on peut remplacer.</p>
+    </div>
+    <img class="probleme__photo" src="images/atelier/atelier-ressemelage.webp" width="2000" height="1333"
+      alt="Une sneaker en cuir sur l’établi de ressemelage, entourée d’outils de cordonnier." loading="lazy" />
+  </div>
+</section>
+
+<section class="section change" aria-labelledby="change-titre">
+  <div class="wrap change__grille">
+    <img class="change__photo" src="images/atelier/atelier-cuirs.webp" width="2000" height="1333"
+      alt="Peaux de cuir tannées à Mateur, posées sur l’établi de l’atelier." loading="lazy" />
+    <div>
+      <h2 id="change-titre" class="t-h2">Ce qui change</h2>
+      <dl class="change__liste">
+        <div>
+          <dt class="t-h3">Numérotée.</dt>
+          <dd>Chaque modèle sort en une seule série de 120 paires. Le numéro de la vôtre est imprimé dans la
+            languette.</dd>
+        </div>
+        <div>
+          <dt class="t-h3">Traçable.</dt>
+          <dd>Cuir pleine fleur tanné à Mateur, gomme naturelle, fil de lin ciré. Chaque fiche produit dit d’où
+            vient chaque matière.</dd>
+        </div>
+        <div id="ressemelage">
+          <dt class="t-h3">Ressemelable.</dt>
+          <dd>La semelle est cousue, pas seulement collée. Quand elle est usée, l’atelier la remplace pour
+            60 DT.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section familles" aria-labelledby="familles-titre">
+  <div class="wrap">
+    <h2 id="familles-titre" class="t-h2">Cinq familles, dix-sept pièces</h2>
+    <ul class="familles__liste" role="list">
+      @for (categorie of categories; track categorie.id) {
+        <li>
+          <a class="famille" routerLink="/catalogue" [queryParams]="{ categorie: categorie.id }">
+            <img [src]="categorie.banniere" width="2400" height="800" alt="" loading="lazy" />
+            <span class="famille__nom">{{ categorie.libelle }}</span>
+            <span class="famille__nombre spec">{{ categorie.nombre }} pièces</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="comment-ca-marche" class="section etapes" aria-labelledby="etapes-titre">
+  <div class="wrap">
+    <h2 id="etapes-titre" class="t-h2">Trois étapes, pas une de plus.</h2>
+    <ol class="etapes__liste" role="list">
+      <li>
+        <span class="num etapes__num">01</span>
+        <h3 class="t-h3">Choisissez votre modèle.</h3>
+        <p class="muted">Filtrez par type ou par prix, lisez la fiche matières.</p>
+      </li>
+      <li>
+        <span class="num etapes__num">02</span>
+        <h3 class="t-h3">Payez comme vous préférez.</h3>
+        <p class="muted">À la livraison jusqu’à 500 DT, ou par carte.</p>
+      </li>
+      <li>
+        <span class="num etapes__num">03</span>
+        <h3 class="t-h3">Portez-la longtemps.</h3>
+        <p class="muted">Échange sous 14 jours, ressemelage à vie.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="cloture" aria-labelledby="cloture-titre">
+  <div class="wrap">
+    <div class="cloture__grille">
+      <h2 id="cloture-titre" class="t-display">Votre prochaine paire est déjà numérotée.</h2>
+      <a routerLink="/catalogue" class="btn btn--large">Voir la collection</a>
+    </div>
+  </div>
+</section>

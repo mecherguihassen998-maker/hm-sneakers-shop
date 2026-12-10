@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Système de design — HM Sneakers Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..500&family=Mona+Sans:wdth,wght@75..125,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--c-ground); color: var(--c-ink); font-family: var(--font-text);
+         font-size: 100%; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { margin: 0; font-size: var(--t-body); line-height: var(--lh-body); font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--c-selection); }
+  :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: var(--r-xs); }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* Banner + frosted header */
+  .banner { background: var(--c-inv-ground); color: var(--c-inv-ink); font-family: var(--font-spec);
+            font-size: var(--t-micro); letter-spacing: var(--tr-micro); text-transform: uppercase;
+            height: var(--banner-h); display: grid; place-items: center; }
+  .header { position: sticky; top: 0; z-index: var(--z-header); background: var(--mat-header-bg);
+            backdrop-filter: var(--mat-header-filter); -webkit-backdrop-filter: var(--mat-header-filter);
+            box-shadow: 0 1px 0 var(--mat-header-edge); }
+  .header .wrap { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--font-display); font-weight: var(--w-strong); font-stretch: 118%;
+          letter-spacing: -0.02em; font-size: 1.125rem; text-decoration: none; color: inherit; }
+  .nav { display: flex; gap: var(--s-6); align-items: center; font-size: var(--t-small); font-weight: var(--w-medium); }
+  .nav a { color: inherit; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .cart { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .count { font-family: var(--font-spec); font-size: var(--t-micro); background: var(--c-ink); color: var(--c-ground);
+           border-radius: var(--r-pill); min-width: 22px; height: 22px; display: inline-grid; place-items: center; padding-inline: 6px; }
+
+  section { padding-block: var(--s-9); border-top: 1px solid var(--c-line); }
+  h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: var(--w-regular); }
+  .doc-h { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--tr-h3); margin-bottom: var(--s-6); }
+  .doc-note { color: var(--c-muted); font-size: var(--t-small); max-width: var(--measure); margin: calc(var(--s-6) * -1 + var(--s-2)) 0 var(--s-6); }
+
+  /* Hero specimen */
+  .hero { padding-block: var(--s-10) var(--s-9); border-top: 0; }
+  .d-xl { font-family: var(--font-display); font-size: var(--t-display-xl); line-height: var(--lh-display-xl);
+          letter-spacing: var(--tr-display-xl); font-stretch: var(--wd-display-xl); max-width: 14ch; }
+  .lead { font-size: var(--t-lead); line-height: var(--lh-lead); letter-spacing: var(--tr-lead);
+          color: var(--c-muted); max-width: 44ch; margin: var(--s-6) 0 var(--s-7); }
+
+  /* Spec / mono only for data */
+  .spec { font-family: var(--font-spec); font-size: var(--t-spec); line-height: var(--lh-spec);
+          letter-spacing: var(--tr-spec); font-stretch: var(--wd-spec); text-transform: uppercase; }
+
+  /* Buttons */
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+  .btn { font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); min-height: var(--tap);
+         padding: 0 var(--s-5); border-radius: var(--r-sm); border: 1px solid transparent; cursor: pointer;
+         display: inline-flex; align-items: center; gap: var(--s-2);
+         transition: background-color var(--dur-fast) var(--ease-out-quart), transform var(--dur-press) var(--ease-press); }
+  .btn:active { transform: scale(var(--press-scale)); }
+  .btn-primary { background: var(--c-action); color: var(--c-on-action); }
+  .btn-primary:hover { background: var(--c-action-hover); }
+  .btn-secondary { background: transparent; color: var(--c-ink); border-color: var(--c-line-strong); }
+  .btn-secondary:hover { background: var(--c-surface); }
+  .btn-text { background: none; color: var(--c-accent-text); padding-inline: 0; text-decoration: underline;
+              text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .btn[disabled] { background: var(--c-surface); color: var(--c-muted); cursor: not-allowed; }
+
+  /* Palette */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-4); }
+  .sw { border: 1px solid var(--c-line); border-radius: var(--r-md); overflow: hidden; background: var(--c-raised); }
+  .sw i { display: block; height: 88px; }
+  .sw div { padding: var(--s-3) var(--s-4); display: grid; gap: 2px; }
+  .sw b { font-weight: var(--w-medium); font-size: var(--t-small); }
+  .sw span { color: var(--c-muted); }
+
+  /* Type ladder */
+  .ladder { display: grid; gap: var(--s-6); }
+  .row { display: grid; grid-template-columns: 220px 1fr; gap: var(--s-6); align-items: baseline; }
+  .row .spec { color: var(--c-muted); }
+
+  /* Spec sheet sample */
+  .sheet { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-7); align-items: start; }
+  .sheet h3 { font-family: var(--font-display); font-size: var(--t-h2); line-height: var(--lh-h2);
+              letter-spacing: var(--tr-h2); font-stretch: var(--wd-h2); }
+  .price { font-family: var(--font-spec); font-size: 1rem; letter-spacing: 0.01em; margin-top: var(--s-3); }
+  table.specs { width: 100%; border-collapse: collapse; }
+  table.specs th, table.specs td { text-align: left; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  table.specs th { width: 38%; color: var(--c-muted); font-weight: var(--w-regular); }
+  table.specs td { font-size: var(--t-small); }
+  .titleblock { margin-top: var(--s-6); display: grid; grid-template-columns: repeat(3, 1fr);
+                border: 1px solid var(--c-line-strong); border-radius: var(--r-xs); }
+  .titleblock div { padding: var(--s-2) var(--s-3); border-right: 1px solid var(--c-line); display: grid; gap: 2px; }
+  .titleblock div:last-child { border-right: 0; }
+  .titleblock .spec:first-child { color: var(--c-muted); font-size: var(--t-micro); }
+
+  /* Stepper + field */
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); height: var(--tap); }
+  .stepper button { width: var(--tap); height: var(--tap); border: 0; background: none; font: inherit; font-size: 1.125rem; cursor: pointer; border-radius: var(--r-pill); }
+  .stepper output { min-width: 2ch; text-align: center; font-family: var(--font-spec); }
+  .field { display: grid; gap: var(--s-2); max-width: 420px; }
+  .field label { font-size: var(--t-small); font-weight: var(--w-medium); }
+  .field input { font: inherit; min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--r-sm);
+                 border: 1px solid var(--c-line-strong); background: var(--c-raised); color: var(--c-ink); }
+  .field input[aria-invalid="true"] { border-color: var(--c-error); box-shadow: 0 0 0 3px var(--c-error-wash); }
+  .field .err { color: var(--c-error); font-size: var(--t-small); }
+
+  /* Status in line form (raise from the emission-line rail) */
+  .status { display: grid; gap: var(--s-4); max-width: 640px; }
+  .st { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: var(--s-4); }
+  .st .line { height: 0; border-top: 2px solid var(--c-ink); }
+  .st.pending .line { border-top-style: dashed; border-top-color: var(--c-muted); }
+  .st.active .line { border-top-color: var(--c-action); border-top-width: 3px; }
+  .st.cancel .line { border-top-color: var(--c-faint); }
+  .st.cancel b { text-decoration: line-through; color: var(--c-muted); }
+  .st b { font-weight: var(--w-medium); font-size: var(--t-small); }
+
+  /* Materials demo */
+  .materials { position: relative; height: 280px; border-radius: var(--r-lg); overflow: hidden;
+               background: repeating-linear-gradient(90deg, var(--c-ink) 0 2px, transparent 2px 28px), var(--c-surface); }
+  .drawer { position: absolute; right: var(--s-5); top: var(--s-5); bottom: var(--s-5); width: min(360px, 70%);
+            background: var(--mat-drawer-bg); backdrop-filter: var(--mat-drawer-filter); -webkit-backdrop-filter: var(--mat-drawer-filter);
+            border-radius: var(--r-lg); box-shadow: var(--sh-4), inset 0 1px 0 var(--mat-drawer-edge); padding: var(--s-5); display: grid; align-content: start; gap: var(--s-3); }
+  .elev { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); margin-top: var(--s-7); }
+  .elev div { background: var(--c-raised); border-radius: var(--r-md); height: 96px; display: grid; place-items: center; }
+
+  @media (max-width: 760px) {
+    .sheet, .row { grid-template-columns: 1fr; }
+    .elev { grid-template-columns: repeat(2, 1fr); }
+    .nav .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="banner">Site pédagogique — aucun paiement réel</div>
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#">HM Sneakers Shop</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#" class="hide-sm">Collection</a>
+      <a href="#" class="hide-sm">Mes commandes</a>
+      <a href="#" class="cart" aria-label="Panier, 2 articles">Panier <span class="count">2</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="d-xl">La rue, avec le soin de l'atelier.</h1>
+      <p class="lead">Des sneakers dessinées à Tunis, cousues en séries numérotées, en cuir tanné en Tunisie.</p>
+      <div class="btns">
+        <button class="btn btn-primary">Voir la collection</button>
+        <button class="btn btn-secondary">Ajouter au panier</button>
+        <button class="btn btn-text">Lire la fiche matières</button>
+        <button class="btn" disabled>Épuisé</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="doc-h">Palette — mastic, encre et sarcelle</h2>
+      <p class="doc-note">Une seule couleur d'action, réservée à ce qui est actif. Contrastes mesurés sur le fond mastic (#DEDAD3).</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--c-ground)"></i><div><b>Fond</b><span class="spec">#DEDAD3</span></div></div>
+        <div class="sw"><i style="background:var(--c-surface)"></i><div><b>Surface</b><span class="spec">#D3CEC6</span></div></div>
+        <div class="sw"><i style="background:var(--c-raised)"></i><div><b>Relief</b><span class="spec">#EBE8E2</span></div></div>
+        <div class="sw"><i style="background:var(--c-ink)"></i><div><b>Encre</b><span class="spec">#0A0A0A · 14,2:1</span></div></div>
+        <div class="sw"><i style="background:var(--c-muted)"></i><div><b>Texte secondaire</b><span class="spec">#55514B · 5,7:1</span></div></div>
+        <div class="sw"><i style="background:var(--c-action)"></i><div><b>Action</b><span class="spec">#256F82 · blanc 5,3:1</span></div></div>
+        <div class="sw"><i style="background:var(--c-accent-text)"></i><div><b>Lien sarcelle</b><span class="spec">#1D5C6D · 5,4:1</span></div></div>
+        <div class="sw"><i style="background:var(--c-error)"></i><div><b>Erreur</b><span class="spec">#9B2218 · 5,7:1</span></div></div>
+        <div class="sw"><i style="background:var(--c-success)"></i><div><b>Succès</b><span class="spec">#2A5F34 · 5,4:1</span></div></div>
+        <div class="sw"><i style="background:var(--c-warning)"></i><div><b>Alerte</b><span class="spec">#6E4700 · 5,9:1</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="doc-h">Typographie — Mona Sans et Martian Mono</h2>
+      <p class="doc-note">L'approche serre les grandes tailles et ouvre les petites. Martian Mono est réservée aux données : prix, codes, numéros de série, mesures.</p>
+      <div class="ladder">
+        <div class="row"><span class="spec">Display · 40–72 / 0,96 / −3,5 %</span>
+          <span style="font-size:var(--t-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-stretch:var(--wd-display)">Djerba</span></div>
+        <div class="row"><span class="spec">H2 · 32–56 / 1,04 / −2,8 %</span>
+          <span style="font-size:var(--t-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-stretch:var(--wd-h2)">Une bonne paire ne devrait pas durer une saison.</span></div>
+        <div class="row"><span class="spec">H3 · 22–28 / 1,15 / −1,5 %</span>
+          <span style="font-size:var(--t-h3);line-height:var(--lh-h3);letter-spacing:var(--tr-h3)">Trois étapes, pas une de plus.</span></div>
+        <div class="row"><span class="spec">Texte · 17 / 1,6 / 0</span>
+          <p style="margin:0;max-width:var(--measure)">Notre basse de référence. Un cuir pleine fleur ivoire, presque nu, qui prend la patine de vos trajets. La semelle en gomme naturelle est cousue sur tout le tour : elle se remplace, la paire reste.</p></div>
+        <div class="row"><span class="spec">Petit · 14 / 1,45 / +0,5 %</span>
+          <span style="font-size:var(--t-small);color:var(--c-muted)">Livraison en 48 à 72 h · offerte dès 400 DT</span></div>
+        <div class="row"><span class="spec">Spec · 12 / 1,4 / +4 %</span>
+          <span class="spec">Série n° 05 · 120 paires · 349,000 DT</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sheet">
+      <div>
+        <h3>Djerba</h3>
+        <p class="price">349,000 DT</p>
+        <p style="color:var(--c-muted);max-width:44ch">Cuir terre cuite, montante</p>
+        <div class="btns" style="margin-top:var(--s-6)">
+          <div class="stepper" role="group" aria-label="Quantité">
+            <button aria-label="Diminuer la quantité">−</button><output>1</output><button aria-label="Augmenter la quantité">+</button>
+          </div>
+          <button class="btn btn-primary">Ajouter au panier</button>
+        </div>
+        <p style="margin-top:var(--s-4);font-size:var(--t-small);color:var(--c-warning)">Plus que 4 paires</p>
+      </div>
+      <div>
+        <table class="specs">
+          <caption class="spec" style="text-align:left;padding-bottom:var(--s-3)">Fiche matières</caption>
+          <tr><th class="spec" scope="row">Dessus</th><td>Cuir pleine fleur terre cuite</td></tr>
+          <tr><th class="spec" scope="row">Doublure</th><td>Cuir de veau</td></tr>
+          <tr><th class="spec" scope="row">Semelle</th><td>Gomme naturelle cousue</td></tr>
+          <tr><th class="spec" scope="row">Fabrication</th><td>Tunis, série de 120 paires</td></tr>
+          <tr><th class="spec" scope="row">Entretien</th><td>Baume nourrissant</td></tr>
+        </table>
+        <div class="titleblock">
+          <div><span class="spec">Modèle</span><span class="spec">Djerba</span></div>
+          <div><span class="spec">Série</span><span class="spec">N° 05 / 120</span></div>
+          <div><span class="spec">Réf.</span><span class="spec">HM-MT-05</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s-8)">
+      <div>
+        <h2 class="doc-h">Formulaire</h2>
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input id="tel" value="22 123 45" aria-invalid="true" aria-describedby="tel-err">
+          <span class="err" id="tel-err">Le numéro doit contenir 8 chiffres, par exemple 22 123 456.</span>
+        </div>
+      </div>
+      <div>
+        <h2 class="doc-h">Statuts en forme de ligne</h2>
+        <div class="status">
+          <div class="st"><b>Validée</b><span class="line"></span><span class="spec">10:42</span></div>
+          <div class="st active"><b>Payée</b><span class="line"></span><span class="spec">10:47</span></div>
+          <div class="st pending"><b>Expédiée</b><span class="line"></span><span class="spec">À venir</span></div>
+          <div class="st cancel"><b>Annulée</b><span class="line"></span><span class="spec">—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="doc-h">Matières et profondeur</h2>
+      <p class="doc-note">Le tiroir du panier est une matière plus épaisse que l'en-tête : flou plus fort, ombre plus profonde. Sans transparence si le système le demande.</p>
+      <div class="materials">
+        <div class="drawer">
+          <b>Panier (2)</b>
+          <span style="font-size:var(--t-small);color:var(--c-muted)">Plus que 111,000 DT pour la livraison offerte.</span>
+          <button class="btn btn-primary" style="justify-self:start">Commander</button>
+        </div>
+      </div>
+      <div class="elev">
+        <div style="box-shadow:var(--sh-1)"><span class="spec">Ombre 1</span></div>
+        <div style="box-shadow:var(--sh-2)"><span class="spec">Ombre 2</span></div>
+        <div style="box-shadow:var(--sh-3)"><span class="spec">Ombre 3</span></div>
+        <div style="box-shadow:var(--sh-4)"><span class="spec">Ombre 4</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

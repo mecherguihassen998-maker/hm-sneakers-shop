@@ -1,0 +1,90 @@
+.pile {
+  position: fixed;
+  left: 50%;
+  bottom: var(--s-5);
+  z-index: var(--z-toast);
+  display: grid;
+  gap: var(--s-2);
+  width: min(440px, calc(100vw - 2 * var(--s-4)));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-inv-ground);
+  color: var(--c-inv-ink);
+  box-shadow: var(--sh-3);
+  pointer-events: auto;
+}
+
+.toast__texte {
+  flex: 1;
+  padding-block: var(--s-1);
+}
+
+.toast__titre {
+  font-weight: var(--w-medium);
+  font-size: 0.9375rem;
+}
+
+.toast__detail {
+  color: var(--c-inv-muted);
+  font-size: var(--t-small);
+}
+
+.toast__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--s-2);
+  border: 0;
+  background: none;
+  color: #8fd0de;
+  font-weight: var(--w-medium);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.toast__fermer {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-inv-muted);
+
+  &:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+
+:host ::ng-deep .toast--entre {
+  animation: toast-entre var(--dur-base) var(--ease-out-expo);
+}
+
+:host ::ng-deep .toast--sort {
+  animation: toast-sort var(--dur-fast) var(--ease-exit) forwards;
+}
+
+@keyframes toast-entre {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes toast-sort {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

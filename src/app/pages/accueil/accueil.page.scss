@@ -1,0 +1,449 @@
+/* ---------- Hero : la photo de l'atelier, annotée comme une fiche technique ---------- */
+
+.hero__cadre {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - var(--header-h) - var(--banner-h));
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero__texte {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.hero__colonne {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  max-width: min(46%, 40rem);
+  padding-block: var(--s-7);
+}
+
+.hero__titre {
+  max-width: 9.5ch;
+}
+
+.hero__sous-titre {
+  color: var(--c-ink);
+  max-width: 30rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+.hero__cartouche {
+  margin-top: var(--s-3);
+  background: rgb(235 232 226 / 0.7);
+}
+
+.hero__reperes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.hero-repere {
+  --delai: calc(var(--ordre) * 140ms + 700ms);
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.hero-repere__point {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-ink);
+  background: var(--c-raised);
+  box-shadow: 0 0 0 3px rgb(235 232 226 / 0.5);
+  animation: apparait var(--dur-base) var(--ease-out-expo) both;
+  animation-delay: var(--delai);
+}
+
+/* Le trait monte (ou descend) du point : en % de la hauteur du cadre. */
+.hero-repere__trait {
+  position: absolute;
+  left: -0.5px;
+  bottom: 6px;
+  width: 1px;
+  height: calc(var(--longueur) * 1cqh);
+  background: var(--c-ink);
+  transform-origin: bottom center;
+  animation: trait-vertical var(--dur-slow) var(--ease-out-expo) both;
+  animation-delay: calc(var(--delai) + 120ms);
+}
+
+.hero-repere__libelle {
+  position: absolute;
+  bottom: calc(6px + var(--longueur) * 1cqh);
+  left: 0;
+  translate: -50% -4px;
+  padding: 3px 7px;
+  border-radius: var(--r-xs);
+  background: rgb(235 232 226 / 0.88);
+  font-family: var(--font-spec);
+  font-stretch: var(--wd-spec);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: apparait var(--dur-base) var(--ease-out-quart) both;
+  animation-delay: calc(var(--delai) + 380ms);
+}
+
+.hero-repere--bas {
+  .hero-repere__trait {
+    bottom: auto;
+    top: 6px;
+    transform-origin: top center;
+  }
+
+  .hero-repere__libelle {
+    bottom: auto;
+    top: calc(6px + var(--longueur) * 1cqh);
+    translate: -50% 4px;
+  }
+}
+
+.hero__cadre {
+  container-type: size;
+}
+
+@keyframes trait-vertical {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero__cadre {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 0;
+    container-type: normal;
+    display: grid;
+    background: transparent;
+  }
+
+  .hero__photo {
+    position: static;
+    aspect-ratio: 4 / 3;
+    object-position: 82% 60%;
+  }
+
+  .hero__reperes {
+    display: none;
+  }
+
+  .hero__colonne {
+    max-width: none;
+    padding-block: var(--s-6) var(--s-4);
+  }
+
+  .hero__sous-titre {
+    color: var(--c-muted);
+  }
+}
+
+/* ---------- En-têtes de section ---------- */
+
+.tete-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--s-5);
+  margin-bottom: var(--s-7);
+
+  .t-lead {
+    margin-top: var(--s-4);
+  }
+}
+
+/* ---------- Modèles du moment ---------- */
+
+.moment__grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+}
+
+/* ---------- Le problème : la bande sombre de la page ---------- */
+
+.probleme {
+  background: var(--c-inv-ground);
+  color: var(--c-inv-ink);
+  padding-block: var(--section-y);
+
+  .t-lead {
+    color: var(--c-inv-muted);
+    margin-top: var(--s-5);
+  }
+}
+
+.probleme__grille {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.probleme__photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+/* ---------- Ce qui change ---------- */
+
+.change__grille {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  align-items: start;
+  gap: var(--s-8);
+}
+
+.change__photo {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-5));
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+.change__liste {
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--c-line-strong);
+
+  > div {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-6);
+    border-bottom: 1px solid var(--c-line);
+    scroll-margin-top: calc(var(--header-h) + var(--s-7));
+  }
+
+  dd {
+    margin: 0;
+    color: var(--c-muted);
+    max-width: 44ch;
+  }
+}
+
+/* ---------- Familles ---------- */
+
+.familles__liste {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-7) 0 0;
+}
+
+.famille {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--s-2);
+  height: clamp(120px, 14vw, 200px);
+  padding-inline: clamp(var(--s-5), 4vw, var(--s-8));
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  text-decoration: none;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 55%;
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+
+  &:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.famille__nom {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: var(--w-strong);
+  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem);
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+}
+
+.famille__nombre {
+  position: relative;
+  color: var(--c-ink);
+}
+
+/* ---------- Étapes ---------- */
+
+.etapes__liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: var(--s-7) 0 0;
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding-top: var(--s-5);
+    border-top: 2px solid var(--c-ink);
+  }
+}
+
+.etapes__num {
+  font-size: var(--t-spec);
+  color: var(--c-accent-text);
+}
+
+/* ---------- Clôture ---------- */
+
+.cloture {
+  padding-block: var(--section-y) 0;
+}
+
+.cloture__grille {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--c-line-strong);
+
+  h2 {
+    max-width: 14ch;
+  }
+}
+
+/* ---------- Tablette et téléphone ---------- */
+
+@media (max-width: 899px) {
+  .moment__grille {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .moment__grille li:last-child {
+    display: none;
+  }
+
+  .probleme__grille,
+  .change__grille {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .change__photo {
+    position: static;
+    aspect-ratio: 3 / 2;
+  }
+
+  .etapes__liste {
+    grid-template-columns: 1fr;
+  }
+
+  .tete-section {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .moment__grille {
+    grid-template-columns: 1fr;
+  }
+
+  .moment__grille li:last-child {
+    display: block;
+  }
+
+  .famille {
+    height: 112px;
+
+    img {
+      object-position: 80% 55%;
+    }
+  }
+}
+
+/* Sur la photo, le bouton secondaire reçoit un fond opaque : lisible même sur l'ombre de la fenêtre. */
+.hero__secondaire {
+  --btn-bg: rgb(235 232 226 / 0.92);
+
+  &:hover {
+    --btn-bg: var(--c-raised);
+  }
+}
+
+/* Entrée du hero, une seule fois au chargement : le texte d'abord (0 → 180 ms),
+   puis les repères se dessinent sur la photo (à partir de 700 ms). La photo ne bouge pas. */
+.hero__titre,
+.hero__sous-titre,
+.hero__actions,
+.hero__cartouche {
+  animation: hero-monte var(--dur-enter) var(--ease-out-expo) both;
+}
+
+.hero__sous-titre {
+  animation-delay: var(--stagger);
+}
+
+.hero__actions {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+.hero__cartouche {
+  animation-delay: calc(var(--stagger) * 3);
+}
+
+@keyframes hero-monte {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__titre,
+  .hero__sous-titre,
+  .hero__actions,
+  .hero__cartouche {
+    animation-name: apparait;
+  }
+}

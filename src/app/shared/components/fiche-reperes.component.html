@@ -1,0 +1,17 @@
+<figure class="fiche">
+  <img [src]="source()" [alt]="produit().nom + ', ' + produit().accroche" width="1600" height="2000"
+    fetchpriority="high" decoding="async" />
+  @if (afficherReperes() && reperes().length) {
+    <ul class="fiche__reperes" role="list" [attr.aria-label]="'Zones de la ' + produit().nom">
+      @for (repere of reperes(); track repere.libelle) {
+        <li class="repere" [class.repere--gauche]="repere.cote === 'gauche'"
+          [style.left.%]="repere.x" [style.top.%]="repere.y"
+          [style.--longueur]="repere.longueur + 'cqw'" [style.--ordre]="repere.ordre">
+          <span class="repere__point" aria-hidden="true"></span>
+          <span class="repere__trait" aria-hidden="true"></span>
+          <span class="repere__libelle">{{ repere.libelle }}</span>
+        </li>
+      }
+    </ul>
+  }
+</figure>

@@ -1,0 +1,123 @@
+:host {
+  display: block;
+}
+
+.fiche {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  container-type: inline-size;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.fiche__reperes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.repere {
+  --delai: calc(var(--ordre) * var(--stagger) * 2 + 320ms);
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.repere__point {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-ink);
+  background: var(--c-raised);
+  box-shadow: 0 0 0 3px rgb(235 232 226 / 0.55);
+  animation: point-apparait var(--dur-base) var(--ease-out-expo) both;
+  animation-delay: var(--delai);
+}
+
+.repere__trait {
+  position: absolute;
+  top: -0.5px;
+  left: 6px;
+  width: var(--longueur);
+  height: 1px;
+  background: var(--c-ink);
+  transform-origin: left center;
+  animation: trait-se-dessine var(--dur-slow) var(--ease-out-expo) both;
+  animation-delay: calc(var(--delai) + 120ms);
+}
+
+.repere__libelle {
+  position: absolute;
+  bottom: 6px;
+  left: calc(6px + var(--longueur));
+  translate: -100% 0;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  background: rgb(235 232 226 / 0.86);
+  font-family: var(--font-spec);
+  font-stretch: var(--wd-spec);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: libelle-apparait var(--dur-base) var(--ease-out-quart) both;
+  animation-delay: calc(var(--delai) + 360ms);
+}
+
+.repere--gauche {
+  .repere__trait {
+    left: auto;
+    right: 6px;
+    transform-origin: right center;
+  }
+
+  .repere__libelle {
+    left: auto;
+    right: calc(6px + var(--longueur));
+    translate: 100% 0;
+  }
+}
+
+@keyframes trait-se-dessine {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes point-apparait {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes libelle-apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .repere__libelle {
+    font-size: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repere__point,
+  .repere__trait,
+  .repere__libelle {
+    animation-name: libelle-apparait;
+    animation-delay: 0ms;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="wrap page">
+  @if (panier.estVide()) {
+    <div class="vide">
+      <h1 class="t-display">Votre panier est vide.</h1>
+      <p class="t-lead">Les séries partent vite. Commencez par les modèles du moment.</p>
+      <a routerLink="/catalogue" class="btn btn--large">Voir la collection</a>
+    </div>
+  } @else {
+    <app-etapes-commande etape="panier" />
+    <h1 class="t-display page__titre">Votre panier</h1>
+    <div class="page__grille">
+      <ul class="lignes" role="list">
+        @for (ligne of panier.lignes(); track ligne.cle) {
+          <li class="ligne">
+            <a [routerLink]="['/produit', ligne.produitId]" class="ligne__photo">
+              <img [src]="ligne.image" [alt]="ligne.nom" width="1600" height="2000" />
+            </a>
+            <div class="ligne__info">
+              <h2 class="ligne__nom"><a [routerLink]="['/produit', ligne.produitId]">{{ ligne.nom }}</a></h2>
+              <p class="muted t-small">{{ accroche(ligne) }}</p>
+              @if (ligne.taille) { <p class="spec muted">Pointure {{ ligne.taille }}</p> }
+              <p class="num t-small ligne__unitaire">{{ ligne.prixUnitaire | tnd }}</p>
+            </div>
+            <div class="ligne__actions">
+              <app-selecteur-quantite [valeur]="ligne.quantite" [min]="1"
+                [max]="panier.maximumPourLigne(ligne.cle)" [libelle]="'Quantité de ' + ligne.nom"
+                (valeurChange)="changerQuantite(ligne, $event)" />
+              <button type="button" class="link" (click)="retirer(ligne)">Retirer</button>
+            </div>
+            <p class="num ligne__total">{{ ligne.prixUnitaire * ligne.quantite | tnd }}</p>
+          </li>
+        }
+      </ul>
+      <aside class="page__recap">
+        <app-recap-panier>
+          <a routerLink="/commande" class="btn btn--large btn--block">Passer commande</a>
+          <a routerLink="/catalogue" class="link">Continuer mes achats</a>
+        </app-recap-panier>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,252 @@
+.produit {
+  padding-top: var(--s-5);
+}
+
+.fil ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-5);
+  font-size: var(--t-small);
+  color: var(--c-muted);
+
+  li + li::before {
+    content: '/';
+    margin-right: var(--s-2);
+    color: var(--c-faint);
+  }
+
+  a {
+    color: var(--c-muted);
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+  }
+
+  [aria-current] {
+    display: inline-flex;
+    align-items: center;
+    color: var(--c-ink);
+  }
+}
+
+.produit__grille {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.produit__visuels {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-4));
+  display: grid;
+  gap: var(--s-3);
+}
+
+.vues {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.vue {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: center;
+  padding: var(--s-1);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-muted);
+
+  img {
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--r-xs);
+    background: var(--c-surface);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--c-ink);
+    color: var(--c-ink);
+  }
+}
+
+.achat {
+  display: grid;
+  gap: var(--s-5);
+  padding-top: var(--s-2);
+}
+
+.achat__tete {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.achat__prix {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.prix {
+  font-size: 1.375rem;
+}
+
+.tailles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.tailles__grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(var(--tap), 1fr));
+  gap: var(--s-2);
+}
+
+.taille {
+  position: relative;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    height: var(--tap);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-sm);
+    background: var(--c-raised);
+    font-size: 0.875rem;
+    transition:
+      background-color var(--dur-fast) var(--ease-out-quart),
+      border-color var(--dur-fast) var(--ease-out-quart),
+      color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  input:hover + span {
+    border-color: var(--c-ink);
+  }
+
+  input:checked + span {
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: var(--c-ground);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+}
+
+.tailles[aria-invalid='true'] .taille span {
+  border-color: var(--c-error);
+}
+
+.achat__ligne {
+  display: flex;
+  align-items: end;
+  gap: var(--s-4);
+}
+
+.achat__ajouter {
+  flex: 1;
+}
+
+.achat__epuise {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.rassurance {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-4) 0;
+  border-block: 1px solid var(--c-line);
+  font-size: var(--t-small);
+  color: var(--c-muted);
+
+  li {
+    display: flex;
+    gap: var(--s-3);
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 12px;
+      height: 1px;
+      margin-top: 0.75em;
+      background: var(--c-ink);
+    }
+  }
+}
+
+.bloc {
+  display: grid;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  scroll-margin-top: calc(var(--header-h) + var(--s-5));
+}
+
+.description {
+  max-width: var(--measure);
+}
+
+.similaires {
+  padding-bottom: 0;
+}
+
+.similaires__grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: var(--s-6) 0 0;
+}
+
+.introuvable {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+  padding-block: var(--s-10);
+}
+
+@media (max-width: 899px) {
+  .produit__grille {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .produit__visuels {
+    position: static;
+  }
+
+  .similaires__grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .similaires__grille li:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tailles__grille {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .achat__ligne {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

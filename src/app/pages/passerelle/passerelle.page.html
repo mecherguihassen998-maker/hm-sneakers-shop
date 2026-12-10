@@ -1,0 +1,101 @@
+@if (commande(); as c) {
+  <div class="passerelle">
+    <div class="feuille">
+      <header class="prestataire">
+        <p class="prestataire__nom">
+          <span class="prestataire__logo" aria-hidden="true"><app-icone nom="cadenas" [taille]="16" [epaisseur]="2" /></span>
+          Atlas Pay
+        </p>
+        <p class="prestataire__test">Environnement de test</p>
+      </header>
+
+      <dl class="transaction">
+        <div><dt>Marchand</dt><dd>HM Sneakers Shop</dd></div>
+        <div><dt>Commande</dt><dd class="mono">{{ c.numero }}</dd></div>
+        <div class="transaction__montant"><dt>Montant</dt><dd class="mono">{{ c.total | tnd }}</dd></div>
+      </dl>
+
+      @if (etat() === 'saisie' || etat() === 'verification') {
+        <p class="minuteur" [class.minuteur--urgent]="urgent()" role="timer" aria-live="off">
+          @if (urgent()) { Plus que <span class="mono">{{ minuteur() }}</span> pour finaliser le paiement }
+          @else { Cette session expire dans <span class="mono">{{ minuteur() }}</span> }
+        </p>
+      }
+
+      @switch (etat()) {
+        @case ('verification') {
+          <div class="etat" role="status" aria-live="polite">
+            <span class="roue" aria-hidden="true"></span>
+            <p class="etat__titre">Paiement en cours de vérification…</p>
+            <p class="etat__texte">Ne fermez pas cette page.</p>
+            @if (dejaEnCours()) { <p class="etat__texte">Ce paiement est déjà en cours de traitement.</p> }
+          </div>
+        }
+        @case ('acceptee') {
+          <div class="etat etat--ok" role="status" aria-live="polite">
+            <span class="pastille pastille--ok" aria-hidden="true"><app-icone nom="coche" [taille]="22" [epaisseur]="2.2" /></span>
+            <p class="etat__titre">Paiement accepté</p>
+            <p class="etat__texte">Carte •••• {{ derniersChiffres() }}. Retour à la boutique…</p>
+          </div>
+        }
+        @case ('refusee') {
+          <div class="etat etat--ko" role="alert">
+            <span class="pastille pastille--ko" aria-hidden="true"><app-icone nom="fermer" [taille]="20" [epaisseur]="2.2" /></span>
+            <p class="etat__titre">Paiement refusé</p>
+            <p class="etat__texte">Votre banque a refusé la transaction. Aucun montant n’a été débité. Vérifiez la
+              carte ou essayez-en une autre.</p>
+            <button type="button" class="bouton" (click)="reessayer()">Réessayer</button>
+          </div>
+        }
+        @case ('expiree') {
+          <div class="etat etat--ko" role="alert">
+            <p class="etat__titre">Session expirée</p>
+            <p class="etat__texte">Le délai de 15 minutes est dépassé. Votre commande a été annulée et les articles
+              ont été remis en stock.</p>
+            <a routerLink="/panier" class="bouton">Retour au panier</a>
+          </div>
+        }
+        @default {
+          <form class="carte" [formGroup]="formulaire" (ngSubmit)="payer()" novalidate>
+            <div class="champ">
+              <label for="numero">Numéro de carte</label>
+              <input id="numero" class="mono" formControlName="numero" inputmode="numeric" autocomplete="cc-number"
+                placeholder="1234 5678 9012 3456" maxlength="19" (input)="formaterNumero($event)"
+                [attr.aria-invalid]="!!erreur('numero')" [attr.aria-describedby]="erreur('numero') ? 'e-numero' : null" />
+              @if (erreur('numero'); as m) { <p id="e-numero" class="champ__erreur">{{ m }}</p> }
+            </div>
+            <div class="carte__duo">
+              <div class="champ">
+                <label for="expiration">Date d’expiration</label>
+                <input id="expiration" class="mono" formControlName="expiration" inputmode="numeric"
+                  autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" (input)="formaterExpiration($event)"
+                  [attr.aria-invalid]="!!erreur('expiration')"
+                  [attr.aria-describedby]="erreur('expiration') ? 'e-exp' : null" />
+                @if (erreur('expiration'); as m) { <p id="e-exp" class="champ__erreur">{{ m }}</p> }
+              </div>
+              <div class="champ">
+                <label for="cvv">Cryptogramme (CVV)</label>
+                <input id="cvv" class="mono" formControlName="cvv" inputmode="numeric" autocomplete="cc-csc"
+                  placeholder="3 chiffres" maxlength="3" [attr.aria-invalid]="!!erreur('cvv')"
+                  [attr.aria-describedby]="erreur('cvv') ? 'e-cvv' : null" />
+                @if (erreur('cvv'); as m) { <p id="e-cvv" class="champ__erreur">{{ m }}</p> }
+              </div>
+            </div>
+            <button type="submit" class="bouton bouton--payer">Payer {{ c.total | tnd }}</button>
+          </form>
+        }
+      }
+
+      <aside class="tests" aria-labelledby="tests-titre">
+        <p id="tests-titre" class="tests__titre">Cartes de test</p>
+        <p><span class="mono">4242 4242 4242 4242</span> : acceptée · <span class="mono">4000 0000 0000 0002</span> :
+          refusée. Toute date future, tout CVV à 3 chiffres.</p>
+      </aside>
+      <p class="securite"><app-icone nom="cadenas" [taille]="14" /> Aucun numéro de carte n’est enregistré. Seuls le
+        résultat et les 4 derniers chiffres sont conservés.</p>
+    </div>
+    @if (etat() === 'saisie' || etat() === 'refusee') {
+      <a routerLink="/commandes" class="annuler">Annuler et revenir à la boutique</a>
+    }
+  </div>
+}

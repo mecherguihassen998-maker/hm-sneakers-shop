@@ -1,0 +1,55 @@
+<div class="wrap page">
+  <app-etapes-commande etape="paiement" />
+  <h1 class="t-display page__titre">Comment souhaitez-vous payer ?</h1>
+  <div class="page__grille">
+    <div class="choix">
+      <fieldset class="options">
+        <legend class="visually-hidden">Mode de paiement</legend>
+
+        <label class="option" [class.option--active]="mode() === 'livraison'"
+          [class.option--indisponible]="!livraisonPossible()">
+          <input type="radio" name="mode" value="livraison" [checked]="mode() === 'livraison'"
+            [disabled]="!livraisonPossible()" (change)="mode.set('livraison')"
+            [attr.aria-describedby]="'desc-livraison'" />
+          <span class="option__radio" aria-hidden="true"></span>
+          <span class="option__texte">
+            <span class="option__titre">Paiement à la livraison</span>
+            @if (livraisonPossible()) {
+              <span id="desc-livraison" class="muted">Vous payez en espèces au livreur. Nous vous appelons pour
+                confirmer la commande.</span>
+            } @else {
+              <span id="desc-livraison" class="option__alerte">Indisponible pour les commandes de plus de
+                {{ plafond | tnd }}. Votre total est de {{ panier.total() | tnd }} : choisissez la carte
+                bancaire.</span>
+            }
+          </span>
+        </label>
+
+        <label class="option" [class.option--active]="mode() === 'carte'">
+          <input type="radio" name="mode" value="carte" [checked]="mode() === 'carte'"
+            (change)="mode.set('carte')" aria-describedby="desc-carte" />
+          <span class="option__radio" aria-hidden="true"></span>
+          <span class="option__texte">
+            <span class="option__titre">Carte bancaire</span>
+            <span id="desc-carte" class="muted">Vous serez redirigé vers notre passerelle de paiement
+              sécurisée.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="livraison-a">
+        <p class="spec muted">Livraison à</p>
+        <p>{{ adresse().nomComplet }} · {{ adresse().adresse }}, {{ adresse().ville }}</p>
+        <a routerLink="/commande" class="link">Modifier l’adresse</a>
+      </div>
+
+      <p class="total">Total à payer : <strong class="num">{{ panier.total() | tnd }}</strong></p>
+      <button type="button" class="btn btn--large" [disabled]="envoiEnCours()" (click)="valider()">
+        {{ mode() === 'livraison' ? 'Confirmer la commande' : 'Payer par carte' }}
+      </button>
+    </div>
+    <aside class="page__recap">
+      <app-recap-panier [afficherLignes]="true" titre="Votre commande" />
+    </aside>
+  </div>
+</div>

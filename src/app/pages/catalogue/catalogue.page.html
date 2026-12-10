@@ -1,0 +1,53 @@
+<div class="wrap catalogue">
+  <header class="catalogue__tete">
+    <h1 class="t-display">{{ titreCategorie() ?? 'La collection' }}</h1>
+    <p class="t-lead">17 pièces, toutes dessinées à Tunis. Les sneakers sont fabriquées en séries limitées :
+      quand c’est épuisé, c’est fini.</p>
+  </header>
+
+  <div class="outils" role="search">
+    <div class="field outils__recherche">
+      <label class="field__label visually-hidden" for="recherche">Rechercher</label>
+      <app-icone nom="recherche" class="outils__loupe" />
+      <input id="recherche" class="field__input" type="search" placeholder="Un modèle, une matière…"
+        autocomplete="off" [value]="recherche()" (input)="saisirRecherche($event)" />
+    </div>
+    <div class="outils__chips" role="group" aria-label="Filtrer par catégorie">
+      <button type="button" class="chip" [attr.aria-pressed]="categorieActive() === 'tout'"
+        (click)="choisirCategorie('tout')">Tout</button>
+      @for (categorie of categories; track categorie.id) {
+        <button type="button" class="chip" [attr.aria-pressed]="categorieActive() === categorie.id"
+          (click)="choisirCategorie(categorie.id)">{{ categorie.libelle }}</button>
+      }
+    </div>
+    <div class="outils__tri">
+      <label class="t-small muted" for="tri">Trier par</label>
+      <select id="tri" class="field__input" [value]="triActif()" (change)="choisirTri($event)">
+        @for (option of tris; track option.valeur) {
+          <option [value]="option.valeur" [selected]="option.valeur === triActif()">{{ option.libelle }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <p class="catalogue__compte spec muted" aria-live="polite">{{ compte() }}</p>
+
+  @if (resultats().length) {
+    <ul class="catalogue__grille" role="list">
+      @for (produit of resultats(); track produit.id; let i = $index) {
+        <li><app-carte-produit [produit]="produit" [prioritaire]="i < 4" (ajouter)="ajouter($event)" /></li>
+      }
+    </ul>
+  } @else if (recherche().trim()) {
+    <div class="vide">
+      <h2 class="t-h3">Rien ne correspond à « {{ recherche().trim() }} ».</h2>
+      <p class="muted">Essayez un nom de modèle (Kram, Djerba…) ou une matière (daim, cuir, toile).</p>
+      <button type="button" class="btn btn--secondary" (click)="recherche.set('')">Effacer la recherche</button>
+    </div>
+  } @else {
+    <div class="vide">
+      <h2 class="t-h3">Aucune pièce dans cette catégorie pour l’instant.</h2>
+      <button type="button" class="btn btn--secondary" (click)="toutAfficher()">Voir toute la collection</button>
+    </div>
+  }
+</div>

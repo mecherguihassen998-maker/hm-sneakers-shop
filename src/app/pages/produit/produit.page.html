@@ -1,0 +1,125 @@
+@if (produit(); as p) {
+  <div class="wrap produit">
+    <nav class="fil" aria-label="Fil d’Ariane">
+      <ol role="list">
+        <li><a routerLink="/catalogue">Collection</a></li>
+        <li><a routerLink="/catalogue" [queryParams]="{ categorie: p.categorie }">{{ categorie()?.libelle }}</a></li>
+        <li aria-current="page">{{ p.nom }}</li>
+      </ol>
+    </nav>
+
+    <div class="produit__grille">
+      <div class="produit__visuels">
+        <app-fiche-reperes [produit]="p" [image]="vueDetail() ? p.imageDetail : null"
+          [afficherReperes]="!vueDetail()" />
+        @if (p.imageDetail) {
+          <div class="vues" role="group" aria-label="Choisir la vue">
+            <button type="button" class="vue" [attr.aria-pressed]="!vueDetail()" (click)="vueDetail.set(false)">
+              <img [src]="p.image" alt="" width="80" height="100" />
+              <span class="spec">Profil</span>
+            </button>
+            <button type="button" class="vue" [attr.aria-pressed]="vueDetail()" (click)="vueDetail.set(true)">
+              <img [src]="p.imageDetail" alt="" width="80" height="100" loading="lazy" />
+              <span class="spec">Détail</span>
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="achat">
+        <div class="achat__tete">
+          <h1 class="t-display">{{ p.nom }}</h1>
+          <p class="t-lead">{{ p.accroche }}</p>
+        </div>
+        <div class="achat__prix">
+          <p class="num prix">{{ p.prix | tnd }}</p>
+          <app-etiquette-stock [produit]="p" [afficherEnStock]="true" />
+        </div>
+        @if (p.serie !== null) {
+          <div class="title-block" aria-label="Série numérotée">
+            <div><span>Série</span><strong>N° {{ p.serie < 10 ? '0' + p.serie : p.serie }}</strong></div>
+            <div><span>Tirage</span><strong>{{ pairesParSerie }} paires</strong></div>
+            <div><span>Atelier</span><strong>Tunis</strong></div>
+          </div>
+        }
+
+        @if (epuise()) {
+          <div class="achat__epuise">
+            <button type="button" class="btn btn--large btn--block" disabled>Épuisé</button>
+            <p class="muted">Cette série est vendue. Elle ne sera pas rééditée.</p>
+          </div>
+        } @else {
+          @if (sneaker()) {
+            <fieldset class="tailles" [attr.aria-invalid]="erreurTaille()"
+              [attr.aria-describedby]="erreurTaille() ? 'erreur-taille' : null">
+              <legend class="field__label">Pointure <span class="muted t-small">(EU)</span></legend>
+              <div class="tailles__grille">
+                @for (t of tailles; track t) {
+                  <label class="taille">
+                    <input type="radio" name="taille" [value]="t" [checked]="taille() === t"
+                      (change)="choisirTaille(t)" />
+                    <span class="num">{{ t }}</span>
+                  </label>
+                }
+              </div>
+              @if (erreurTaille()) {
+                <p id="erreur-taille" class="field__error" role="alert">
+                  <app-icone nom="alerte" [taille]="16" /> Choisissez votre pointure.</p>
+              }
+            </fieldset>
+          }
+          <div class="achat__ligne">
+            <div class="field">
+              <span class="field__label" id="libelle-quantite">Quantité</span>
+              <app-selecteur-quantite [valeur]="quantite()" [max]="disponible() || 1"
+                (valeurChange)="quantite.set($event)" />
+            </div>
+            <button type="button" class="btn btn--large achat__ajouter" (click)="ajouterAuPanier()"
+              [disabled]="disponible() === 0">
+              @if (vientDAjouter()) { <app-icone nom="coche" [taille]="18" /> Ajouté }
+              @else if (disponible() === 0) { Tout est dans votre panier }
+              @else { Ajouter au panier }
+            </button>
+          </div>
+        }
+
+        <ul class="rassurance" role="list">
+          <li>Livraison en 48 à 72 h · offerte dès 400 DT</li>
+          <li>Paiement à la livraison jusqu’à 500 DT</li>
+          <li>Échange sous 14 jours</li>
+        </ul>
+
+        <section id="fiche-matieres" class="bloc" aria-labelledby="titre-fiche">
+          <h2 id="titre-fiche" class="t-h3">Fiche matières</h2>
+          <dl class="spec-table">
+            @for (ligne of p.matieres; track ligne.libelle) {
+              <dt>{{ ligne.libelle }}</dt>
+              <dd>{{ ligne.valeur }}</dd>
+            }
+          </dl>
+        </section>
+
+        <section class="bloc" aria-labelledby="titre-description">
+          <h2 id="titre-description" class="t-h3">Description</h2>
+          <p class="description">{{ p.description }}</p>
+        </section>
+      </div>
+    </div>
+
+    @if (similaires().length) {
+      <section class="section similaires" aria-labelledby="titre-similaires">
+        <h2 id="titre-similaires" class="t-h2">Dans la même famille</h2>
+        <ul class="similaires__grille" role="list">
+          @for (autre of similaires(); track autre.id) {
+            <li><app-carte-produit [produit]="autre" /></li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+} @else {
+  <div class="wrap introuvable">
+    <h1 class="t-display">Ce modèle n’existe pas ou plus.</h1>
+    <a routerLink="/catalogue" class="btn btn--large">Retour à la collection</a>
+  </div>
+}

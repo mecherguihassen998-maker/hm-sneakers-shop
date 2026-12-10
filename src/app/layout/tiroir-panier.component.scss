@@ -1,0 +1,223 @@
+.tiroir {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+
+  &::backdrop {
+    background: var(--scrim);
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-out-quart),
+      overlay var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  .tiroir__feuille {
+    transform: translateX(100%);
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+
+  &[open] .tiroir__feuille {
+    transform: none;
+  }
+
+  transition:
+    overlay var(--dur-slow) allow-discrete,
+    display var(--dur-slow) allow-discrete;
+}
+
+@starting-style {
+  .tiroir[open] .tiroir__feuille {
+    transform: translateX(100%);
+  }
+
+  .tiroir[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.tiroir__feuille {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--mat-drawer-bg);
+  backdrop-filter: var(--mat-drawer-filter);
+  -webkit-backdrop-filter: var(--mat-drawer-filter);
+  border-left: 1px solid var(--mat-drawer-edge);
+  box-shadow: var(--sh-4);
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+  touch-action: pan-y;
+}
+
+.tiroir__poignee {
+  display: none;
+}
+
+.tiroir__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.tiroir__fermer {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+
+  &:hover {
+    background: rgb(10 10 10 / 0.06);
+  }
+}
+
+.tiroir__lignes {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: var(--s-2) var(--s-5);
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+
+  img {
+    width: 72px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    background: var(--c-surface);
+  }
+}
+
+.ligne__texte {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--s-1);
+
+  app-selecteur-quantite {
+    margin-top: var(--s-2);
+  }
+}
+
+.ligne__nom {
+  font-weight: var(--w-medium);
+}
+
+.ligne__prix {
+  font-size: 0.875rem;
+}
+
+.tiroir__pied {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-top: 1px solid var(--c-line);
+}
+
+.tiroir__total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s-3);
+  font-weight: var(--w-strong);
+}
+
+.tiroir__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--s-3);
+}
+
+.tiroir__vide {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  justify-items: start;
+  padding: var(--s-6) var(--s-5);
+}
+
+@media (max-width: 560px) {
+  .tiroir {
+    inset: auto 0 0 0;
+    width: auto;
+    height: auto;
+    max-height: 88dvh;
+
+    .tiroir__feuille {
+      transform: translateY(100%);
+    }
+  }
+
+  @starting-style {
+    .tiroir[open] .tiroir__feuille {
+      transform: translateY(100%);
+    }
+  }
+
+  .tiroir__feuille {
+    max-height: 88dvh;
+    border-left: 0;
+    border-top: 1px solid var(--mat-drawer-edge);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+
+  /* Zone de prise du geste : seule elle bloque le défilement natif,
+     la liste des articles reste défilable au doigt. */
+  .tiroir__poignee,
+  .tiroir__entete {
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  /* Zone de prise pleine largeur, 24 px de haut ; la barre visible fait 40 × 5 px. */
+  .tiroir__poignee {
+    display: grid;
+    place-items: center;
+    height: 24px;
+
+    &::before {
+      content: '';
+      width: 40px;
+      height: 5px;
+      border-radius: var(--r-pill);
+      background: var(--c-line-strong);
+    }
+  }
+}
+
+/* Écran étroit : le prix passe sous l'article au lieu de lui disputer la largeur. */
+@media (max-width: 419px) {
+  .ligne {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .ligne__prix {
+    grid-column: 2;
+  }
+}

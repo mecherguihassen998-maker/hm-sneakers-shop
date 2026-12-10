@@ -1,0 +1,119 @@
+.catalogue {
+  padding-top: var(--s-8);
+}
+
+.catalogue__tete {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+
+.outils {
+  position: sticky;
+  top: var(--header-h);
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr auto;
+  align-items: center;
+  gap: var(--s-4) var(--s-5);
+  padding-block: var(--s-3);
+  background: var(--c-ground);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.outils__recherche {
+  position: relative;
+
+  .field__input {
+    padding-left: calc(var(--s-4) + 26px);
+  }
+}
+
+.outils__loupe {
+  position: absolute;
+  left: var(--s-4);
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--c-muted);
+  pointer-events: none;
+}
+
+.outils__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.outils__tri {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+
+  label {
+    white-space: nowrap;
+  }
+
+  select {
+    width: auto;
+    min-width: 11rem;
+  }
+}
+
+.catalogue__compte {
+  margin-block: var(--s-5) var(--s-4);
+}
+
+.catalogue__grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-7) var(--grid-gap);
+  margin: 0;
+}
+
+.vide {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  padding-block: var(--s-9);
+  max-width: 40rem;
+}
+
+@media (max-width: 1100px) {
+  .outils {
+    grid-template-columns: 1fr auto;
+  }
+
+  .outils__chips {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .catalogue__grille {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .catalogue__grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-4);
+  }
+
+  .outils {
+    position: static;
+    grid-template-columns: 1fr;
+  }
+
+  .outils__chips {
+    grid-row: auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .outils__tri select {
+    flex: 1;
+  }
+}

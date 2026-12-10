@@ -1,0 +1,57 @@
+<div class="wrap page">
+  <h1 class="t-display page__titre">Mes commandes</h1>
+  @if (commandes.commandes().length === 0) {
+    <div class="vide">
+      <h2 class="t-h3">Aucune commande pour l’instant.</h2>
+      <p class="muted">Quand vous commanderez, vous suivrez ici chaque étape, de l’atelier à votre porte.</p>
+      <a routerLink="/catalogue" class="btn btn--large">Voir la collection</a>
+    </div>
+  } @else {
+    <ul class="liste" role="list">
+      @for (c of commandes.commandes(); track c.id) {
+        <li class="commande panel">
+          <header class="commande__tete">
+            <div>
+              <h2 class="commande__numero num">{{ c.numero }}</h2>
+              <p class="muted t-small">Le {{ c.creeLe | date: 'd MMMM y' }} ·
+                {{ c.modePaiement === 'carte' ? 'Carte bancaire' : 'Paiement à la livraison' }}</p>
+            </div>
+            <p class="num commande__total">{{ c.total | tnd }}</p>
+            <span class="badge {{ tons[c.statut] }}">{{ libelles[c.statut] }}</span>
+          </header>
+          <div class="commande__corps">
+            <ul class="vignettes" role="list" aria-label="Articles">
+              @for (ligne of c.lignes; track ligne.cle) {
+                <li><img [src]="ligne.image" [alt]="ligne.nom + ' × ' + ligne.quantite" width="64" height="80" loading="lazy" /></li>
+              }
+            </ul>
+            <app-timeline-commande [commande]="c" />
+          </div>
+          @if (commandes.estEnAttenteDePaiement(c)) {
+            <footer class="commande__pied">
+              <a [routerLink]="['/passerelle', c.id]" class="btn">Reprendre le paiement</a>
+            </footer>
+          }
+          @if (commandes.peutEtreAnnulee(c)) {
+            <footer class="commande__pied">
+              @if (confirmationOuverte() === c.id) {
+                <div class="confirmer" role="alertdialog" [attr.aria-labelledby]="'q-' + c.id">
+                  <p [id]="'q-' + c.id">Annuler la commande <span class="num">{{ c.numero }}</span> ? Les articles seront
+                    remis en stock.@if (c.statut === 'PAYEE') { Le montant serait remboursé sur la carte se terminant par
+                    <span class="num">{{ c.tentatives.at(-1)?.derniersChiffres }}</span> (simulation).}</p>
+                  <div class="confirmer__actions">
+                    <button type="button" class="btn btn--danger" (click)="annuler(c)">Oui, annuler</button>
+                    <button type="button" class="btn btn--secondary" (click)="confirmationOuverte.set(null)">Garder la
+                      commande</button>
+                  </div>
+                </div>
+              } @else {
+                <button type="button" class="link" (click)="confirmationOuverte.set(c.id)">Annuler la commande</button>
+              }
+            </footer>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>
