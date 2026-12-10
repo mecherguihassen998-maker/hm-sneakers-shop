@@ -26,6 +26,16 @@
         ],
         "createdAt": "2026-12-10T18:38:30.316Z",
         "reason": "user confirmed: chose the putty-black-teal palette in the Phase 2 palette question; warm stone ground #DEDAD3 with ink and teal, not cream + terracotta"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "roboto",
+        "createdAt": "2026-12-10T20:20:37.267Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia mono",
+        "createdAt": "2026-12-10T20:20:37.470Z"
       }
     ]
   }
