@@ -16,6 +16,10 @@ const TON_DU_STATUT: Record<StatutCommande, string> = {
   REFUSEE: 'badge--error',
   EXPIREE: '',
   ANNULEE: '',
+  EN_PREPARATION: 'badge--action',
+  EXPEDIEE: 'badge--action',
+  LIVREE: 'badge--success',
+  RETOURNEE: 'badge--warning',
 };
 
 @Component({

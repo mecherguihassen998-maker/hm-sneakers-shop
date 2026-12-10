@@ -17,7 +17,7 @@
         <button type="button" class="btn" (click)="aller('/catalogue')">Voir la collection</button>
       </div>
     } @else {
-      <ul class="tiroir__lignes" role="list">
+      <ul class="tiroir__lignes defilement-fin" role="list">
         @for (ligne of panier.lignes(); track ligne.cle) {
           <li class="ligne">
             <img [src]="ligne.image" alt="" width="80" height="100" />

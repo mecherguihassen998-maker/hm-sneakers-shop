@@ -11,7 +11,7 @@
       "thesis": "The collection hangs like a shoemaker's stall wall; you stroll from bay to bay.",
       "palette": ["#1E3B2F", "#E6DFCF", "#C9922B", "#8A4E2B", "#141712"],
       "materials": ["painted wooden shutters", "hand-stitched leather", "bilingual sign-painting", "limewash"],
-      "viewport": "One stall bay: a deep green shutter half raised, the Djerba hung at eye level, the promise sign-painted above, the add-to-cart on the stall counter.",
+      "viewport": "One stall bay: a deep green shutter half raised, the Atelier Mid hung at eye level, the promise sign-painted above, the add-to-cart on the stall counter.",
       "risk": "Tips into tourist kitsch if sign lettering or ornament is overdone; it must stay restrained.",
       "raised": [
         { "from": "operate-c-emission-line-rail", "raise": "Stock and order status are carried in line form, not only colour: solid = done, dashed = pending, struck = sold out or cancelled." },
@@ -29,7 +29,7 @@
       "thesis": "Each product page is the factory spec sheet: callouts name the material of every zone.",
       "palette": ["#F2F0EA", "#1C1C1A", "#B5522B", "#7C8A6E"],
       "materials": ["technical line drawing", "callout leaders", "spec tables"],
-      "viewport": "A large side view of the Bab Bhar with hairline leaders to each material, price and add-to-cart in the spec block.",
+      "viewport": "A large side view of the Court 01 with hairline leaders to each material, price and add-to-cart in the spec block.",
       "risk": "This technical-drawing look is where many sneaker brands and most runs already land; familiar."
     },
     {

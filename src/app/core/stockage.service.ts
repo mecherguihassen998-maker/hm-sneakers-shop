@@ -6,7 +6,8 @@ import { Injectable } from '@angular/core';
  */
 @Injectable({ providedIn: 'root' })
 export class StockageService {
-  private readonly prefixe = 'hm-sneakers.';
+  // « v2 » : nouveaux noms de modèles et comptes. Les données de la v1 (anciens identifiants) sont ignorées.
+  private readonly prefixe = 'hm-sneakers.v2.';
 
   lire<T>(cle: string, valeurParDefaut: T): T {
     try {

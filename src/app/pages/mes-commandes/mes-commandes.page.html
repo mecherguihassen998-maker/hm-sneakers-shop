@@ -1,6 +1,6 @@
 <div class="wrap page">
   <h1 class="t-display page__titre">Mes commandes</h1>
-  @if (commandes.commandes().length === 0) {
+  @if (commandes.commandesDuClient().length === 0) {
     <div class="vide">
       <h2 class="t-h3">Aucune commande pour l’instant.</h2>
       <p class="muted">Quand vous commanderez, vous suivrez ici chaque étape, de l’atelier à votre porte.</p>
@@ -8,7 +8,7 @@
     </div>
   } @else {
     <ul class="liste" role="list">
-      @for (c of commandes.commandes(); track c.id) {
+      @for (c of commandes.commandesDuClient(); track c.id) {
         <li class="commande panel">
           <header class="commande__tete">
             <div>

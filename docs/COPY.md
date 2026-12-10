@@ -59,7 +59,7 @@
 - Legal line: « © 2026 HM Sneakers Shop — boutique fictive réalisée dans le cadre du M1 E-commerce & Cybernétique. Aucun produit n'est réellement vendu. »
 
 ### Toasts and short feedback
-- Added to cart: **« Ajouté au panier »** — « Bab Bhar · Qté 1 » — link « Voir le panier »
+- Added to cart: **« Ajouté au panier »** — « Court 01 · Qté 1 » — link « Voir le panier »
 - Quantity capped by stock: « Il ne reste que 3 paires de ce modèle. »
 - Removed from cart: « Article retiré. » — link « Annuler »
 
@@ -77,7 +77,7 @@
 - Title: **La rue, avec le soin de l'atelier.**
 - Subtitle: **Des sneakers dessinées à Tunis, cousues en séries numérotées, en cuir tanné en Tunisie.**
 - Primary CTA: **Voir la collection**
-- Secondary link: **Lire la fiche matières** (→ product page of the Bab Bhar, materials section)
+- Secondary link: **Lire la fiche matières** (→ product page of the Court 01, materials section)
 
 ### Section « Les modèles du moment » (highlighted products)
 - Title: **Les modèles du moment**
@@ -117,7 +117,7 @@
 
 ### Empty state: no results
 - Title: **Rien ne correspond à « {recherche} ».**
-- Text: « Essayez un nom de modèle (Kram, Djerba…) ou une matière (daim, cuir, toile). »
+- Text: « Essayez un nom de modèle (Court Daim, Atelier Mid…) ou une matière (daim, cuir, toile). »
 - Button: **Effacer la recherche**
 
 ### Empty state: empty category (filter + search combined)
@@ -128,7 +128,7 @@
 
 ## 4. Fiche produit (`/produit/:id`)
 
-- Breadcrumb: Collection / Basses / Bab Bhar
+- Breadcrumb: Collection / Basses / Court 01
 - Name, short line, price
 - Series badge (sneakers only): **« Série n° 03 · 120 paires »**
 - Stock: « En stock » / « Plus que 2 paires » / « Épuisé »
@@ -313,56 +313,56 @@ Sneakers: 219 to 389 DT, so one pair stays under the 500 DT COD limit and two pa
 
 ### Basses
 
-**1. Bab Bhar** — `bab-bhar` — **289,000 DT** — stock 9 — Série n° 01
+**1. Court 01** — `court-01` — **289,000 DT** — stock 9 — Série n° 01
 - Short line: Cuir pleine fleur ivoire, gomme naturelle
 - Description: « Notre basse de référence. Un cuir pleine fleur ivoire, presque nu, qui prend la patine de vos trajets. La semelle en gomme naturelle est cousue sur tout le tour : elle se remplace, la paire reste. »
 - Materials: Dessus cuir pleine fleur tanné à Mateur · Doublure cuir de veau · Semelle gomme naturelle cousue · Fabrication Tunis, série de 120 paires · Entretien baume incolore, une fois par mois
 
-**2. Kram** — `kram` — **265,000 DT** — stock 6 — Série n° 02
+**2. Court Daim** — `court-daim` — **265,000 DT** — stock 6 — Série n° 02
 - Short line: Daim sable, liseré cuir cognac
 - Description: « Un daim couleur sable, doux au toucher, souligné d'un liseré de cuir cognac au talon. Pensée pour les étés au bord de la mer, elle se brosse plus qu'elle ne se lave. »
 - Materials: Dessus daim de veau · Doublure toile de coton · Semelle gomme crème cousue · Fabrication Tunis, série de 120 paires · Entretien brosse à daim, imperméabilisant
 
-**3. Halfaouine** — `halfaouine` — **299,000 DT** — **stock 0 (épuisé)** — Série n° 03
+**3. Court Noir** — `court-noir` — **299,000 DT** — **stock 0 (épuisé)** — Série n° 03
 - Short line: Cuir noir grainé, semelle crème
 - Description: « Un cuir noir au grain serré, une semelle crème : le contraste le plus simple et le plus sûr. La série de 120 paires est partie en trois semaines. Elle ne sera pas rééditée. »
 - Materials: Dessus cuir grainé noir · Doublure cuir de veau · Semelle gomme crème cousue · Fabrication Tunis, série de 120 paires · Entretien cirage neutre
 
-**4. Tabarka** — `tabarka` — **219,000 DT** — stock 14 — Série n° 04
+**4. Canvas 74** — `canvas-74` — **219,000 DT** — stock 14 — Série n° 04
 - Short line: Toile de coton écrue, renforts cuir vert forêt
 - Description: « La plus légère de la collection. Une toile de coton épaisse, écrue, renforcée de cuir vert forêt au talon et aux œillets. La paire des jours chauds. »
 - Materials: Dessus toile de coton 12 oz · Renforts cuir vert forêt · Semelle gomme naturelle vulcanisée · Fabrication Tunis, série de 120 paires · Entretien lavage à la main, eau froide
 
 ### Montantes
 
-**5. Djerba** — `djerba` — **349,000 DT** — stock 4 — Série n° 05
+**5. Atelier Mid** — `atelier-mid` — **349,000 DT** — stock 4 — Série n° 05
 - Short line: Cuir terre cuite, montante
 - Description: « Une montante couleur terre cuite, comme les murs de Houmt Souk en fin de journée. Le cuir est épais et se travaille avec le temps ; le col rembourré tient la cheville sans la serrer. »
 - Materials: Dessus cuir pleine fleur terre cuite · Doublure cuir de veau · Semelle gomme naturelle cousue · Fabrication Tunis, série de 120 paires · Entretien baume nourrissant
 
-**6. Zaghouan** — `zaghouan` — **369,000 DT** — stock 5 — Série n° 06
+**6. Mid Hiver** — `mid-hiver` — **369,000 DT** — stock 5 — Série n° 06
 - Short line: Daim chocolat, doublure laine
 - Description: « Notre paire d'hiver. Un daim chocolat profond, une doublure en laine qui garde la chaleur, des lacets cirés couleur miel. Pour les matins froids du Nord. »
 - Materials: Dessus daim de veau chocolat · Doublure laine bouclée · Semelle gomme crantée cousue · Fabrication Tunis, série de 120 paires · Entretien brosse à daim, imperméabilisant
 
-**7. Kerkennah** — `kerkennah` — **339,000 DT** — stock 3 — Série n° 07
+**7. Duo High** — `duo-high` — **339,000 DT** — stock 3 — Série n° 07
 - Short line: Cuir blanc et daim olive
-- Description: « Un cuir blanc net et un daim olive, en deux pièces qui se répondent. Une montante plus légère que la Djerba, pour toutes les saisons. »
+- Description: « Un cuir blanc net et un daim olive, en deux pièces qui se répondent. Une montante plus légère que la Atelier Mid, pour toutes les saisons. »
 - Materials: Dessus cuir pleine fleur blanc et daim olive · Doublure toile de coton · Semelle gomme naturelle cousue · Fabrication Tunis, série de 120 paires · Entretien baume incolore et brosse à daim
 
 ### Runners
 
-**8. Sahel** — `sahel` — **315,000 DT** — stock 7 — Série n° 08
+**8. Runner 08** — `runner-08` — **315,000 DT** — stock 7 — Série n° 08
 - Short line: Maille beige et daim sable
 - Description: « Une runner pour marcher toute la journée. Une maille respirante beige, des empiècements de daim sable, une semelle en mousse légère sous une gomme cousue. »
 - Materials: Dessus maille technique et daim · Doublure maille · Semelle mousse EVA et gomme cousue · Fabrication Tunis, série de 120 paires · Entretien brosse douce, eau froide
 
-**9. Chott** — `chott` — **329,000 DT** — stock 2 — Série n° 09
+**9. Ripstop 09** — `ripstop-09` — **329,000 DT** — stock 2 — Série n° 09
 - Short line: Gris pierre et ocre
-- Description: « Le gris pierre et l'ocre du Chott el-Jérid. Une runner aux lignes basses, avec un daim ocre qui marque le talon et la pointe. »
+- Description: « Le gris pierre et l'ocre du Ripstop 09 el-Jérid. Une runner aux lignes basses, avec un daim ocre qui marque le talon et la pointe. »
 - Materials: Dessus nylon ripstop et daim ocre · Doublure maille · Semelle mousse EVA et gomme cousue · Fabrication Tunis, série de 120 paires · Entretien brosse douce
 
-**10. Cap Bon** — `cap-bon` — **389,000 DT** — stock 6 — Série n° 10
+**10. Stride 10** — `stride-10` — **389,000 DT** — stock 6 — Série n° 10
 - Short line: Vert sauge, semelle épaisse
 - Description: « Notre runner la plus aboutie. Un vert sauge doux, une semelle épaisse qui amortit chaque pas, des renforts en cuir aux points d'usure. »
 - Materials: Dessus maille et cuir sauge · Doublure maille · Semelle double densité et gomme cousue · Fabrication Tunis, série de 120 paires · Entretien brosse douce, baume sur le cuir
@@ -384,7 +384,7 @@ Sneakers: 219 to 389 DT, so one pair stays under the 500 DT COD limit and two pa
 - Description: « La veste de nos artisans, coupée pour la ville. Une toile de coton indigo qui s'éclaircit à l'usage, trois poches plaquées, des boutons en corozo. »
 - Materials: Matière toile de coton 10 oz · Boutons corozo · Fabrication Monastir · Entretien lavage à 30 °C, séchage à plat
 
-**14. Casquette Médina** — `casquette-medina` — **69,000 DT** — stock 15
+**14. Casquette Six Pans** — `casquette-six-pans` — **69,000 DT** — stock 15
 - Short line: Toile de coton sable, six pans
 - Description: « Une casquette six pans en toile sable, visière souple, fermeture par boucle en laiton. Sans logo, comme le reste. »
 - Materials: Matière toile de coton · Boucle laiton · Fabrication Tunis · Entretien brossage à sec
@@ -407,11 +407,11 @@ Sneakers: 219 to 389 DT, so one pair stays under the 500 DT COD limit and two pa
 - Materials: Poils laiton et crêpe naturel · Manche hêtre
 
 ### Highlighted on the homepage (« Les modèles du moment »)
-Djerba · Kram · Cap Bon
+Atelier Mid · Court Daim · Stride 10
 
 ### Demo baskets (for Phase 6)
 | Case | Basket | Subtotal | Delivery | Total |
 |---|---|---|---|---|
-| COD allowed | Bab Bhar ×1 | 289,000 | 7,000 | **296,000 DT** |
-| Free delivery | Bab Bhar + Sweat Atelier | 454,000 | Offerte | **454,000 DT** |
-| COD disabled | Bab Bhar + Djerba | 638,000 | Offerte | **638,000 DT** |
+| COD allowed | Court 01 ×1 | 289,000 | 7,000 | **296,000 DT** |
+| Free delivery | Court 01 + Sweat Atelier | 454,000 | Offerte | **454,000 DT** |
+| COD disabled | Court 01 + Atelier Mid | 638,000 | Offerte | **638,000 DT** |

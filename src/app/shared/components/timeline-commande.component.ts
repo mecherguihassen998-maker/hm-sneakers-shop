@@ -33,6 +33,6 @@ export class TimelineCommandeComponent {
     this.commande().historique.filter((etape) => etape.statut !== 'PANIER'),
   );
   protected readonly finale = computed(() =>
-    ['ANNULEE', 'EXPIREE'].includes(this.commande().statut),
+    ['ANNULEE', 'EXPIREE', 'RETOURNEE'].includes(this.commande().statut),
   );
 }

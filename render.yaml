@@ -10,7 +10,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-    # Application à page unique : toute adresse inconnue (/produit/djerba, /mes-commandes…)
+    # Application à page unique : toute adresse inconnue (/produit/atelier-mid, /mes-commandes…)
     # renvoie index.html, puis le routeur Angular affiche la bonne page.
     routes:
       - type: rewrite

@@ -36,7 +36,7 @@ describe('PaiementService', () => {
       ville: 'Tunis',
       telephone: '22123456',
     });
-    TestBed.inject(PanierService).ajouter(PRODUITS.find((p) => p.id === 'chott')!, 41, 2);
+    TestBed.inject(PanierService).ajouter(PRODUITS.find((p) => p.id === 'ripstop-09')!, 41, 2);
     commande = commandes.creerDepuisLePanier('carte');
   });
 
@@ -69,10 +69,10 @@ describe('PaiementService', () => {
   });
 
   it('expire après 15 minutes et remet le stock en vente', async () => {
-    expect(produits.stockDe('chott')).toBe(0);
+    expect(produits.stockDe('ripstop-09')).toBe(0);
     maintenant += DELAI_PAIEMENT_CARTE_MS + 1;
     const resultat = await paiement.payer(commande, CARTE_OK);
     expect(resultat.statut).toBe('expiree');
-    expect(produits.stockDe('chott')).toBe(2);
+    expect(produits.stockDe('ripstop-09')).toBe(2);
   });
 });

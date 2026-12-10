@@ -2,6 +2,7 @@
   <a class="carte__lien" [routerLink]="['/produit', produit().id]">
     <div class="carte__photo">
       <img [src]="produit().image" [alt]="produit().nom + ', ' + produit().accroche" width="1600"
+        [style.view-transition-name]="'produit-' + produit().id"
         height="2000" [attr.loading]="prioritaire() ? 'eager' : 'lazy'" decoding="async" />
       <app-etiquette-stock class="carte__stock" [produit]="produit()" />
     </div>

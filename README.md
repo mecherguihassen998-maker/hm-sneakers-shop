@@ -32,7 +32,29 @@ npm run build      # version de production dans dist/
 | Paiement | `/paiement` | À la livraison (jusqu’à 500 DT) ou par carte |
 | Passerelle | `/passerelle/:id` | « Atlas Pay », passerelle de carte simulée, session de 15 minutes |
 | Confirmation | `/confirmation/:id` | Récapitulatif et statut |
-| Mes commandes | `/commandes` | Historique, statut de chaque commande, reprise du paiement, annulation |
+| Mes commandes | `/commandes` | Historique du client connecté, statut de chaque commande, reprise du paiement, annulation |
+| Connexion | `/connexion` | Connexion par e-mail ; chaque rôle arrive dans son espace |
+| Inscription | `/inscription` | Création d’un compte client |
+| Ma tournée | `/livreur` | Livreur : ses colis, appel du client, passage noté (livré, absent, refus), encaissement |
+| Atelier | `/atelier` | Admin : tableau par étape, appels de confirmation, préparation, expédition vers un livreur, annulation |
+
+## Comptes et rôles (repris de Darna Pâtisserie)
+
+Trois rôles : **client**, **livreur**, **atelier** (admin). On se connecte avec son adresse e-mail ; une page réservée à un autre rôle renvoie vers son propre espace.
+
+Comptes de démonstration (créés au premier lancement, mot de passe commun `Atelier2026`, affichés aussi sur la page de connexion) :
+
+| Rôle | E-mail |
+|---|---|
+| Atelier (admin) | `atelier@hm-sneakers.example` |
+| Livreur | `livreur.karim@hm-sneakers.example`, `livreur.sami@hm-sneakers.example` |
+| Client | `client@hm-sneakers.example` |
+
+- Le mot de passe n’est jamais stocké : seulement un sel aléatoire et l’empreinte SHA-256 (Web Crypto).
+- 5 échecs sur un compte en 15 minutes bloquent ce compte 15 minutes ; même message que l’adresse existe ou non.
+- Après la connexion, retour seulement vers une page du site (pas de redirection ouverte).
+- Il faut un compte client pour commander ; chaque client ne voit que ses commandes.
+- Cycle complet : `À confirmer` (appel) ou `Payée` → `En préparation` → `Expédiée` (confiée à un livreur) → `Livrée`, ou `Retournée` après un refus ou 3 absences. 3 appels sans réponse annulent la commande.
 
 ## Le paiement
 
@@ -53,7 +75,7 @@ Les 14 cas testés et leurs résultats sont dans [docs/TESTS_PAIEMENT.md](docs/T
 
 Tout fonctionne dans le navigateur, sans serveur. Les produits viennent d’un fichier TypeScript ; le panier, le stock et les commandes sont gardés dans le `localStorage`.
 Une vraie boutique ne ferait pas confiance à la page pour dire « payé ». Elle attendrait la confirmation signée envoyée par le serveur de la passerelle (*webhook*), vérifierait le montant côté serveur, et garderait le stock dans une base de données partagée par tous les clients.
-Ici, deux navigateurs différents ont chacun leur propre stock.
+Ici, deux navigateurs différents ont chacun leur propre stock, et leurs propres comptes : la connexion est une démonstration, un vrai site vérifie le mot de passe sur son serveur.
 
 ## Organisation du code
 

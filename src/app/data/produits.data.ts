@@ -31,7 +31,7 @@ const fabrication = 'Tunis, série de 120 paires';
 
 export const PRODUITS: readonly Produit[] = [
   {
-    id: 'bab-bhar', nom: 'Bab Bhar', categorie: 'basses', ordre: 1, enAvant: false,
+    id: 'court-01', nom: 'Court 01', categorie: 'basses', ordre: 1, enAvant: false,
     accroche: 'Cuir pleine fleur ivoire, gomme naturelle',
     description: 'Notre basse de référence. Un cuir pleine fleur ivoire, presque nu, qui prend la patine de vos trajets. La semelle en gomme naturelle est cousue sur tout le tour : elle se remplace, la paire reste.',
     prix: 289_000, stockInitial: 9, serie: 1,
@@ -42,11 +42,11 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Baume incolore, une fois par mois' },
     ],
-    image: 'images/produits/bab-bhar.webp', imageDetail: 'images/produits/bab-bhar-detail.webp',
+    image: 'images/produits/court-01.webp', imageDetail: 'images/produits/court-01-detail.webp',
     reperes: REPERES_BASSE,
   },
   {
-    id: 'kram', nom: 'Kram', categorie: 'basses', ordre: 2, enAvant: true,
+    id: 'court-daim', nom: 'Court Daim', categorie: 'basses', ordre: 2, enAvant: true,
     accroche: 'Daim sable, liseré cuir cognac',
     description: 'Un daim couleur sable, doux au toucher, souligné d’un liseré de cuir cognac au talon. Pensée pour les étés au bord de la mer, elle se brosse plus qu’elle ne se lave.',
     prix: 265_000, stockInitial: 6, serie: 2,
@@ -57,11 +57,11 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Brosse à daim, imperméabilisant' },
     ],
-    image: 'images/produits/kram.webp', imageDetail: 'images/produits/kram-detail.webp',
+    image: 'images/produits/court-daim.webp', imageDetail: 'images/produits/court-daim-detail.webp',
     reperes: REPERES_BASSE,
   },
   {
-    id: 'halfaouine', nom: 'Halfaouine', categorie: 'basses', ordre: 3, enAvant: false,
+    id: 'court-noir', nom: 'Court Noir', categorie: 'basses', ordre: 3, enAvant: false,
     accroche: 'Cuir noir grainé, semelle crème',
     description: 'Un cuir noir au grain serré, une semelle crème : le contraste le plus simple et le plus sûr. La série de 120 paires est partie en trois semaines. Elle ne sera pas rééditée.',
     prix: 299_000, stockInitial: 0, serie: 3,
@@ -72,11 +72,11 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Cirage neutre' },
     ],
-    image: 'images/produits/halfaouine.webp', imageDetail: 'images/produits/halfaouine-detail.webp',
+    image: 'images/produits/court-noir.webp', imageDetail: 'images/produits/court-noir-detail.webp',
     reperes: REPERES_BASSE,
   },
   {
-    id: 'tabarka', nom: 'Tabarka', categorie: 'basses', ordre: 4, enAvant: false,
+    id: 'canvas-74', nom: 'Canvas 74', categorie: 'basses', ordre: 4, enAvant: false,
     accroche: 'Toile de coton écrue, renforts cuir vert forêt',
     description: 'La plus légère de la collection. Une toile de coton épaisse, écrue, renforcée de cuir vert forêt au talon et aux œillets. La paire des jours chauds.',
     prix: 219_000, stockInitial: 14, serie: 4,
@@ -87,7 +87,7 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Lavage à la main, eau froide' },
     ],
-    image: 'images/produits/tabarka.webp', imageDetail: 'images/produits/tabarka-detail.webp',
+    image: 'images/produits/canvas-74.webp', imageDetail: 'images/produits/canvas-74-detail.webp',
     reperes: [
       { libelle: 'Toile', x: 42, y: 57, cote: 'gauche' },
       { libelle: 'Renfort cuir', x: 82, y: 54, cote: 'droite' },
@@ -95,9 +95,9 @@ export const PRODUITS: readonly Produit[] = [
     ],
   },
   {
-    id: 'djerba', nom: 'Djerba', categorie: 'montantes', ordre: 5, enAvant: true,
+    id: 'atelier-mid', nom: 'Atelier Mid', categorie: 'montantes', ordre: 5, enAvant: true,
     accroche: 'Cuir terre cuite, montante',
-    description: 'Une montante couleur terre cuite, comme les murs de Houmt Souk en fin de journée. Le cuir est épais et se travaille avec le temps ; le col rembourré tient la cheville sans la serrer.',
+    description: 'Une montante couleur terre cuite, comme une brique séchée au soleil en fin de journée. Le cuir est épais et se travaille avec le temps ; le col rembourré tient la cheville sans la serrer.',
     prix: 349_000, stockInitial: 4, serie: 5,
     matieres: [
       { libelle: 'Dessus', valeur: 'Cuir pleine fleur terre cuite' },
@@ -106,11 +106,11 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Baume nourrissant' },
     ],
-    image: 'images/produits/djerba.webp', imageDetail: 'images/produits/djerba-detail.webp',
+    image: 'images/produits/atelier-mid.webp', imageDetail: 'images/produits/atelier-mid-detail.webp',
     reperes: REPERES_MONTANTE,
   },
   {
-    id: 'zaghouan', nom: 'Zaghouan', categorie: 'montantes', ordre: 6, enAvant: false,
+    id: 'mid-hiver', nom: 'Mid Hiver', categorie: 'montantes', ordre: 6, enAvant: false,
     accroche: 'Daim chocolat, doublure laine',
     description: 'Notre paire d’hiver. Un daim chocolat profond, une doublure en laine qui garde la chaleur, des lacets cirés couleur miel. Pour les matins froids du Nord.',
     prix: 369_000, stockInitial: 5, serie: 6,
@@ -121,7 +121,7 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Brosse à daim, imperméabilisant' },
     ],
-    image: 'images/produits/zaghouan.webp', imageDetail: 'images/produits/zaghouan-detail.webp',
+    image: 'images/produits/mid-hiver.webp', imageDetail: 'images/produits/mid-hiver-detail.webp',
     reperes: [
       { libelle: 'Daim chocolat', x: 40, y: 56, cote: 'gauche' },
       { libelle: 'Laine bouclée', x: 79, y: 40, cote: 'droite' },
@@ -129,9 +129,9 @@ export const PRODUITS: readonly Produit[] = [
     ],
   },
   {
-    id: 'kerkennah', nom: 'Kerkennah', categorie: 'montantes', ordre: 7, enAvant: false,
+    id: 'duo-high', nom: 'Duo High', categorie: 'montantes', ordre: 7, enAvant: false,
     accroche: 'Cuir blanc et daim olive',
-    description: 'Un cuir blanc net et un daim olive, en deux pièces qui se répondent. Une montante plus légère que la Djerba, pour toutes les saisons.',
+    description: 'Un cuir blanc net et un daim olive, en deux pièces qui se répondent. Une montante plus légère que l’Atelier Mid, pour toutes les saisons.',
     prix: 339_000, stockInitial: 3, serie: 7,
     matieres: [
       { libelle: 'Dessus', valeur: 'Cuir pleine fleur blanc et daim olive' },
@@ -140,7 +140,7 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Baume incolore et brosse à daim' },
     ],
-    image: 'images/produits/kerkennah.webp', imageDetail: 'images/produits/kerkennah-detail.webp',
+    image: 'images/produits/duo-high.webp', imageDetail: 'images/produits/duo-high-detail.webp',
     reperes: [
       { libelle: 'Cuir blanc', x: 40, y: 57, cote: 'gauche' },
       { libelle: 'Daim olive', x: 80, y: 47, cote: 'droite' },
@@ -148,7 +148,7 @@ export const PRODUITS: readonly Produit[] = [
     ],
   },
   {
-    id: 'sahel', nom: 'Sahel', categorie: 'runners', ordre: 8, enAvant: false,
+    id: 'runner-08', nom: 'Runner 08', categorie: 'runners', ordre: 8, enAvant: false,
     accroche: 'Maille beige et daim sable',
     description: 'Une runner pour marcher toute la journée. Une maille respirante beige, des empiècements de daim sable, une semelle en mousse légère sous une gomme cousue.',
     prix: 315_000, stockInitial: 7, serie: 8,
@@ -159,13 +159,13 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Brosse douce, eau froide' },
     ],
-    image: 'images/produits/sahel.webp', imageDetail: 'images/produits/sahel-detail.webp',
+    image: 'images/produits/runner-08.webp', imageDetail: 'images/produits/runner-08-detail.webp',
     reperes: REPERES_RUNNER,
   },
   {
-    id: 'chott', nom: 'Chott', categorie: 'runners', ordre: 9, enAvant: false,
+    id: 'ripstop-09', nom: 'Ripstop 09', categorie: 'runners', ordre: 9, enAvant: false,
     accroche: 'Gris pierre et ocre',
-    description: 'Le gris pierre et l’ocre du Chott el-Jérid. Une runner aux lignes basses, avec un daim ocre qui marque le talon et la pointe.',
+    description: 'Le gris de la pierre et l’ocre du désert du Sud. Une runner aux lignes basses, avec un daim ocre qui marque le talon et la pointe.',
     prix: 329_000, stockInitial: 2, serie: 9,
     matieres: [
       { libelle: 'Dessus', valeur: 'Nylon ripstop et daim ocre' },
@@ -174,7 +174,7 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Brosse douce' },
     ],
-    image: 'images/produits/chott.webp', imageDetail: 'images/produits/chott-detail.webp',
+    image: 'images/produits/ripstop-09.webp', imageDetail: 'images/produits/ripstop-09-detail.webp',
     reperes: [
       { libelle: 'Nylon ripstop', x: 50, y: 56, cote: 'gauche' },
       { libelle: 'Daim ocre', x: 82, y: 56, cote: 'droite' },
@@ -182,7 +182,7 @@ export const PRODUITS: readonly Produit[] = [
     ],
   },
   {
-    id: 'cap-bon', nom: 'Cap Bon', categorie: 'runners', ordre: 10, enAvant: true,
+    id: 'stride-10', nom: 'Stride 10', categorie: 'runners', ordre: 10, enAvant: true,
     accroche: 'Vert sauge, semelle épaisse',
     description: 'Notre runner la plus aboutie. Un vert sauge doux, une semelle épaisse qui amortit chaque pas, des renforts en cuir aux points d’usure.',
     prix: 389_000, stockInitial: 6, serie: 10,
@@ -193,7 +193,7 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: fabrication },
       { libelle: 'Entretien', valeur: 'Brosse douce, baume sur le cuir' },
     ],
-    image: 'images/produits/cap-bon.webp', imageDetail: 'images/produits/cap-bon-detail.webp',
+    image: 'images/produits/stride-10.webp', imageDetail: 'images/produits/stride-10-detail.webp',
     reperes: [
       { libelle: 'Maille sauge', x: 46, y: 55, cote: 'gauche' },
       { libelle: 'Renfort cuir', x: 82, y: 55, cote: 'droite' },
@@ -238,7 +238,7 @@ export const PRODUITS: readonly Produit[] = [
     image: 'images/produits/veste-atelier.webp', imageDetail: null, reperes: [],
   },
   {
-    id: 'casquette-medina', nom: 'Casquette Médina', categorie: 'vetements', ordre: 14, enAvant: false,
+    id: 'casquette-six-pans', nom: 'Casquette Six Pans', categorie: 'vetements', ordre: 14, enAvant: false,
     accroche: 'Toile de coton sable, six pans',
     description: 'Une casquette six pans en toile sable, visière souple, fermeture par boucle en laiton. Sans logo, comme le reste.',
     prix: 69_000, stockInitial: 15, serie: null,
@@ -248,7 +248,7 @@ export const PRODUITS: readonly Produit[] = [
       { libelle: 'Fabrication', valeur: 'Tunis' },
       { libelle: 'Entretien', valeur: 'Brossage à sec' },
     ],
-    image: 'images/produits/casquette-medina.webp', imageDetail: null, reperes: [],
+    image: 'images/produits/casquette-six-pans.webp', imageDetail: null, reperes: [],
   },
   {
     id: 'kit-entretien', nom: 'Kit d’entretien cuir', categorie: 'entretien', ordre: 15, enAvant: false,

@@ -10,7 +10,7 @@
 | E1 | Code sur un dépôt **privé** | GitHub `hm-sneakers-shop`, branche `main` | ⏳ |
 | E2 | Aucun secret ni fichier lourd dans git | Pas de `.env` (aucun secret n’existe) ; photos sources (157 Mo), `node_modules`, `dist` ignorés | ✅ |
 | E3 | Description du service | `render.yaml` (Blueprint) : `runtime: static`, `npm ci && npm run build`, publication de `dist/hm-sneakers-shop/browser` | ✅ |
-| E4 | Routes de l’application | Règle de réécriture `/*` → `/index.html` : `/produit/djerba` ou `/mes-commandes` ouverts directement ne donnent pas de 404 | ✅ |
+| E4 | Routes de l’application | Règle de réécriture `/*` → `/index.html` : `/produit/atelier-mid` ou `/mes-commandes` ouverts directement ne donnent pas de 404 | ✅ |
 | E5 | En-têtes de sécurité | `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` | ✅ |
 | E6 | Cache | JS et CSS ont une empreinte dans leur nom : cache d’un an, `immutable` | ✅ |
 | E7 | Premier déploiement | Render → New → Blueprint → dépôt `hm-sneakers-shop` | ⏳ |
@@ -21,7 +21,7 @@
 | # | Test | Résultat attendu | Résultat |
 |---|---|---|---|
 | H1 | Le site répond en HTTPS | Accueil 200, cadenas | |
-| H2 | Lien direct vers une page | `/produit/djerba` ouvert dans un nouvel onglet affiche la fiche, pas une 404 | |
+| H2 | Lien direct vers une page | `/produit/atelier-mid` ouvert dans un nouvel onglet affiche la fiche, pas une 404 | |
 | H3 | Page inconnue | `/nimporte-quoi` affiche la page « introuvable » du site | |
 | H4 | En-têtes de sécurité | `X-Frame-Options: DENY`, `nosniff` présents | |
 | H5 | Paiement à la livraison | Commande « À confirmer », stock diminué | |

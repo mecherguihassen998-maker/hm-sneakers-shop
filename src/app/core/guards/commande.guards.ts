@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { CommandeService } from '../commande.service';
+import { CompteService } from '../compte.service';
 import { NotificationService } from '../notification.service';
 import { PanierService } from '../panier.service';
 
@@ -26,7 +27,9 @@ export const adresseRenseigneeGuard: CanActivateFn = () => {
 export const commandeValideeGuard: CanActivateFn = (route) => {
   const commandes = inject(CommandeService);
   commandes.expirerLesCommandesEnRetard();
-  const commande = commandes.trouver(route.paramMap.get('commandeId') ?? '');
+  const trouvee = commandes.trouver(route.paramMap.get('commandeId') ?? '');
+  // Une commande d'un autre compte n'existe pas pour vous.
+  const commande = trouvee && trouvee.clientId === inject(CompteService).profil()?.id ? trouvee : undefined;
   if (commande && commandes.estEnAttenteDePaiement(commande)) return true;
   if (commande) return inject(Router).createUrlTree(['/confirmation', commande.id]);
   inject(NotificationService).afficher({ titre: 'Aucune commande en attente de paiement.' });

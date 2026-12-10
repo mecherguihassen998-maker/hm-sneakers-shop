@@ -8,7 +8,7 @@ Légende : **OK** = conforme au cahier des charges · **Partiel** = fonctionne a
 
 | # | Cas testé | Attendu | Observé | Capture | Résultat |
 |---|---|---|---|---|---|
-| 1 | Paiement à la livraison, panier de 297 DT | Commande « À confirmer », stock réservé, page de confirmation | Statut `A_CONFIRMER`, stock Kram 6 → 5, confirmation affichée en 254 ms | `paiement-01`, `paiement-02` | OK |
+| 1 | Paiement à la livraison, panier de 297 DT | Commande « À confirmer », stock réservé, page de confirmation | Statut `A_CONFIRMER`, stock Court Daim 6 → 5, confirmation affichée en 254 ms | `paiement-01`, `paiement-02` | OK |
 | 2 | Paiement à la livraison au-delà de 500 DT (738 DT) | Option désactivée, avec une explication | Bouton radio `disabled`, message affiché, carte présélectionnée | `paiement-03` | OK |
 | 3 | Carte : numéro faux (Luhn), date passée (11/26), CVV à 2 chiffres | Trois messages précis, aucun envoi | « Ce numéro de carte n’est pas valide… », « Cette carte est expirée. », « Le cryptogramme contient 3 chiffres. » | `paiement-04` | OK |
 | 4 | Carte de test refusée `4000 0000 0000 0002` | État « vérification », puis refus clair avec « Réessayer » | Spinner 1,8 s, puis « Paiement refusé ». Statut `REFUSEE` | `paiement-05`, `paiement-06` | OK |
@@ -16,7 +16,7 @@ Légende : **OK** = conforme au cahier des charges · **Partiel** = fonctionne a
 | 6 | Double clic sur « Payer » (2 clics dans la même milliseconde) | Un seul paiement | 2 tentatives au total (le refus + un seul paiement accepté). Le test unitaire vérifie que les deux clics reçoivent la même promesse | `paiement-07` | OK |
 | 7 | Numéro de carte jamais stocké | Seulement le résultat et les 4 derniers chiffres | Recherche dans tout le `localStorage` : aucun numéro complet. Tentatives : `0002`, `4242` | — | OK |
 | 8 | Compte à rebours de 15 min | Minuteur visible, alerte sous 2 min | À 2:04, affichage normal. À 1:30, texte rouge « Plus que 1:30 pour finaliser le paiement » | `paiement-10` | OK |
-| 9 | Session expirée | Commande « Expirée », stock libéré | Chott : stock 2 → 0 (réservé) → 2 (libéré). Statut `EXPIREE`, page « Session expirée. » | `paiement-11` | OK |
+| 9 | Session expirée | Commande « Expirée », stock libéré | Ripstop 09 : stock 2 → 0 (réservé) → 2 (libéré). Statut `EXPIREE`, page « Session expirée. » | `paiement-11` | OK |
 | 10 | Annulation depuis « Mes commandes » | Confirmation demandée, puis stock libéré | Demande « Oui, annuler / Garder la commande ». Statut `ANNULEE`. Mention du remboursement quand la commande était payée | `paiement-12`, `paiement-13` | OK |
 | 11 | Accès direct à `/commande` avec un panier vide | Retour au panier avec un message | Redirection vers `/panier` | `paiement-14` | OK |
 | 12 | Retour sur la passerelle d’une commande déjà payée | Pas de second paiement possible | Redirection vers `/confirmation/:id` | — | OK |

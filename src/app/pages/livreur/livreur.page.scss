@@ -1,0 +1,180 @@
+.tournee {
+  display: grid;
+  gap: var(--s-7);
+  padding-block: var(--s-8) var(--section-y);
+}
+
+.tournee__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+
+.tournee__cartouche {
+  max-width: 100%;
+}
+
+.tournee__vide {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  max-width: 720px;
+  padding: var(--s-6);
+  color: var(--c-muted);
+
+  h2 {
+    color: var(--c-ink);
+  }
+}
+
+.colis-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: var(--s-5);
+  margin: 0;
+}
+
+.colis {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.colis__tete {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+/* Le rang de passage, gros et maigre, comme le numéro d'une planche de fiche technique. */
+.colis__rang {
+  font-family: var(--font-spec);
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--c-faint);
+}
+
+.colis__numero {
+  font-family: var(--font-spec);
+  font-size: 0.9375rem;
+  font-weight: var(--w-medium);
+}
+
+.colis__client {
+  font-weight: var(--w-medium);
+}
+
+.colis__montant {
+  font-weight: var(--w-strong);
+}
+
+.colis__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line);
+}
+
+.colis__encaisse {
+  display: grid;
+  gap: var(--s-1);
+  width: 9rem;
+}
+
+.colis__confirmer {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line);
+
+  .colis__actions {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.btn--danger {
+  --btn-bg: var(--c-error);
+
+  &:hover {
+    --btn-bg: #861c13;
+  }
+}
+
+.journal {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 880px;
+}
+
+.journal__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.journal__liste {
+  margin: 0;
+  border-top: 1px solid var(--c-line-strong);
+
+  li {
+    display: grid;
+    grid-template-columns: 4rem 9rem 1fr auto;
+    gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+}
+
+.journal__somme {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+@media (max-width: 600px) {
+  .tournee__cartouche {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+
+    > div + div {
+      border-left: 0;
+    }
+
+    > div:nth-child(even) {
+      border-left: 1px solid var(--c-ink);
+    }
+
+    > div:nth-child(n + 3) {
+      border-top: 1px solid var(--c-ink);
+    }
+  }
+
+  .colis__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .colis__encaisse {
+    width: 100%;
+  }
+
+  .journal__liste li {
+    grid-template-columns: 3.5rem 1fr auto;
+
+    > :nth-child(3) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}

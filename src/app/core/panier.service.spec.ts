@@ -25,20 +25,20 @@ describe('PanierService', () => {
   });
 
   it('additionne les quantités d’une même pointure sur une seule ligne', () => {
-    panier.ajouter(produit('kram'), 42, 1);
-    panier.ajouter(produit('kram'), 42, 1);
+    panier.ajouter(produit('court-daim'), 42, 1);
+    panier.ajouter(produit('court-daim'), 42, 1);
     expect(panier.lignes().length).toBe(1);
     expect(panier.nombreArticles()).toBe(2);
   });
 
   it('crée deux lignes pour deux pointures du même modèle', () => {
-    panier.ajouter(produit('kram'), 41, 1);
-    panier.ajouter(produit('kram'), 43, 1);
+    panier.ajouter(produit('court-daim'), 41, 1);
+    panier.ajouter(produit('court-daim'), 43, 1);
     expect(panier.lignes().length).toBe(2);
   });
 
-  it('ajoute 7,000 DT de livraison sous 400 DT (Kram + lacets = 296 DT)', () => {
-    panier.ajouter(produit('kram'), 42, 1);
+  it('ajoute 7,000 DT de livraison sous 400 DT (Court Daim + lacets = 296 DT)', () => {
+    panier.ajouter(produit('court-daim'), 42, 1);
     panier.ajouter(produit('lacets-cires'), null, 1);
     expect(panier.sousTotal()).toBe(290_000);
     expect(panier.fraisLivraison()).toBe(7_000);
@@ -47,7 +47,7 @@ describe('PanierService', () => {
   });
 
   it('offre la livraison à partir de 400 DT', () => {
-    panier.ajouter(produit('djerba'), 42, 1);
+    panier.ajouter(produit('atelier-mid'), 42, 1);
     panier.ajouter(produit('tee-semelle'), null, 1);
     expect(panier.sousTotal()).toBe(428_000);
     expect(panier.livraisonOfferte()).toBe(true);
@@ -55,39 +55,39 @@ describe('PanierService', () => {
   });
 
   it('ne dépasse jamais le stock, toutes pointures confondues', () => {
-    const chott = produit('chott'); // 2 paires en stock
-    const premier = panier.ajouter(chott, 41, 2);
-    const second = panier.ajouter(chott, 44, 1);
+    const ripstop = produit('ripstop-09'); // 2 paires en stock
+    const premier = panier.ajouter(ripstop, 41, 2);
+    const second = panier.ajouter(ripstop, 44, 1);
     expect(premier.quantiteAjoutee).toBe(2);
     expect(second).toEqual({ quantiteAjoutee: 0, limiteeParLeStock: true });
-    expect(panier.quantiteDuProduit('chott')).toBe(2);
+    expect(panier.quantiteDuProduit('ripstop-09')).toBe(2);
   });
 
   it('refuse d’ajouter un produit épuisé', () => {
-    const resultat = panier.ajouter(produit('halfaouine'), 42, 1);
+    const resultat = panier.ajouter(produit('court-noir'), 42, 1);
     expect(resultat.quantiteAjoutee).toBe(0);
     expect(panier.estVide()).toBe(true);
   });
 
   it('plafonne une quantité modifiée au stock disponible', () => {
-    panier.ajouter(produit('kerkennah'), 42, 1); // 3 en stock
-    panier.changerQuantite('kerkennah-42', 10);
+    panier.ajouter(produit('duo-high'), 42, 1); // 3 en stock
+    panier.changerQuantite('duo-high-42', 10);
     expect(panier.nombreArticles()).toBe(3);
   });
 
   it('retire une ligne quand sa quantité passe à 0, puis peut la restaurer', () => {
-    panier.ajouter(produit('kram'), 42, 1);
-    const retiree = panier.retirer('kram-42')!;
+    panier.ajouter(produit('court-daim'), 42, 1);
+    const retiree = panier.retirer('court-daim-42')!;
     expect(panier.estVide()).toBe(true);
     panier.restaurer(retiree);
     expect(panier.nombreArticles()).toBe(1);
   });
 
   it('conserve le panier dans le localStorage', () => {
-    panier.ajouter(produit('sahel'), 42, 1);
+    panier.ajouter(produit('runner-08'), 42, 1);
     TestBed.tick();
-    const enregistre = JSON.parse(localStorage.getItem('hm-sneakers.panier')!);
-    expect(enregistre[0].produitId).toBe('sahel');
-    expect(produits.stockDe('sahel')).toBe(7);
+    const enregistre = JSON.parse(localStorage.getItem('hm-sneakers.v2.panier')!);
+    expect(enregistre[0].produitId).toBe('runner-08');
+    expect(produits.stockDe('runner-08')).toBe(7);
   });
 });

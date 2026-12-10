@@ -18,8 +18,14 @@ const AUTORISEES: ReadonlyArray<[StatutCommande, StatutCommande]> = [
   ['VALIDEE', 'EXPIREE'],
   ['REFUSEE', 'VALIDEE'],
   ['REFUSEE', 'EXPIREE'],
+  ['A_CONFIRMER', 'EN_PREPARATION'],
   ['A_CONFIRMER', 'ANNULEE'],
+  ['PAYEE', 'EN_PREPARATION'],
   ['PAYEE', 'ANNULEE'],
+  ['EN_PREPARATION', 'EXPEDIEE'],
+  ['EN_PREPARATION', 'ANNULEE'],
+  ['EXPEDIEE', 'LIVREE'],
+  ['EXPEDIEE', 'RETOURNEE'],
 ];
 
 describe('Table des transitions', () => {
@@ -27,7 +33,7 @@ describe('Table des transitions', () => {
     expect(transitionAutorisee(depuis, vers)).toBe(true);
   });
 
-  it('refuse toutes les autres combinaisons (49 paires testées)', () => {
+  it('refuse toutes les autres combinaisons (121 paires testées)', () => {
     const estAutorisee = (d: StatutCommande, v: StatutCommande) =>
       AUTORISEES.some(([a, b]) => a === d && b === v);
     for (const depuis of TOUS_LES_STATUTS) {
@@ -57,5 +63,17 @@ describe('Table des transitions', () => {
     expect(libereLeStock('A_CONFIRMER', 'ANNULEE')).toBe(true);
     expect(libereLeStock('VALIDEE', 'PAYEE')).toBe(false);
     expect(libereLeStock('VALIDEE', 'REFUSEE')).toBe(false);
+  });
+
+  it('garde le stock sorti quand le colis part et arrive, le rend quand il revient', () => {
+    expect(libereLeStock('EN_PREPARATION', 'EXPEDIEE')).toBe(false);
+    expect(libereLeStock('EXPEDIEE', 'LIVREE')).toBe(false);
+    expect(libereLeStock('EXPEDIEE', 'RETOURNEE')).toBe(true);
+  });
+
+  it('refuse de livrer une commande qui n’est pas expédiée', () => {
+    expect(transitionAutorisee('PAYEE', 'LIVREE')).toBe(false);
+    expect(transitionAutorisee('A_CONFIRMER', 'EXPEDIEE')).toBe(false);
+    expect(transitionAutorisee('LIVREE', 'ANNULEE')).toBe(false);
   });
 });

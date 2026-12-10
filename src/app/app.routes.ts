@@ -4,6 +4,7 @@ import {
   commandeValideeGuard,
   panierNonVideGuard,
 } from './core/guards/commande.guards';
+import { adminRequis, clientRequis, invitesSeulement, livreurRequis } from './core/guards/compte.guards';
 
 /** Chaque page est chargée à la demande (loadComponent) : le premier écran reste léger. */
 export const routes: Routes = [
@@ -30,13 +31,13 @@ export const routes: Routes = [
   {
     path: 'commande',
     title: 'Livraison — HM Sneakers Shop',
-    canActivate: [panierNonVideGuard],
+    canActivate: [panierNonVideGuard, clientRequis],
     loadComponent: () => import('./pages/commande/commande.page').then((m) => m.CommandePage),
   },
   {
     path: 'paiement',
     title: 'Paiement — HM Sneakers Shop',
-    canActivate: [panierNonVideGuard, adresseRenseigneeGuard],
+    canActivate: [panierNonVideGuard, clientRequis, adresseRenseigneeGuard],
     loadComponent: () => import('./pages/paiement/paiement.page').then((m) => m.PaiementPage),
   },
   {
@@ -55,8 +56,33 @@ export const routes: Routes = [
   {
     path: 'commandes',
     title: 'Mes commandes — HM Sneakers Shop',
+    canActivate: [clientRequis],
     loadComponent: () =>
       import('./pages/mes-commandes/mes-commandes.page').then((m) => m.MesCommandesPage),
+  },
+  {
+    path: 'connexion',
+    title: 'Connexion — HM Sneakers Shop',
+    canActivate: [invitesSeulement],
+    loadComponent: () => import('./pages/connexion/connexion.page').then((m) => m.ConnexionPage),
+  },
+  {
+    path: 'inscription',
+    title: 'Créer un compte — HM Sneakers Shop',
+    canActivate: [invitesSeulement],
+    loadComponent: () => import('./pages/inscription/inscription.page').then((m) => m.InscriptionPage),
+  },
+  {
+    path: 'livreur',
+    title: 'Ma tournée — HM Sneakers Shop',
+    canActivate: [livreurRequis],
+    loadComponent: () => import('./pages/livreur/livreur.page').then((m) => m.LivreurPage),
+  },
+  {
+    path: 'atelier',
+    title: 'Atelier — HM Sneakers Shop',
+    canActivate: [adminRequis],
+    loadComponent: () => import('./pages/atelier/atelier.page').then((m) => m.AtelierPage),
   },
   {
     path: '**',

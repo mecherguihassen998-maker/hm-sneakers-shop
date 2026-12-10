@@ -139,3 +139,20 @@ J'ai testé la boutique comme un utilisateur malchanceux : connexion lente, peti
 
 ### Comment l'expliquer au prof
 La présentation suit le chemin d'une commande : on voit d'abord ce que voit le client, puis comment le code est organisé, puis le cœur du sujet, le paiement, avec ses cas difficiles. Chaque diapositive porte un seul message, et chaque affirmation est vérifiable : les captures viennent de l'application, les chiffres viennent des tests et des mesures. La dernière diapositive dit clairement la limite du projet : tout se passe dans le navigateur, alors qu'une vraie boutique ferait confirmer le paiement par le serveur.
+
+## Phase 10 — Accounts, real model names, scrollbars, motion (2026-12-10)
+
+**Requested by the student:** copy Darna Pâtisserie's accounts (client, livreur, admin), give the models real names instead of place names, restyle the scrollbars to match the site, add more advanced animations.
+
+**Result:**
+- **Accounts** (`core/compte.service.ts`, `core/guards/compte.guards.ts`): e-mail login, sign-up for clients, three roles with their own space and guards. Same rules as Darna: case-insensitive e-mail, the same message for an unknown account and a wrong password, 5 failures in 15 minutes lock the account, safe return URL. Passwords stored only as salted SHA-256. Four demo accounts are seeded on first launch.
+- **Order lifecycle** extended like Darna: `EN_PREPARATION`, `EXPEDIEE`, `LIVREE`, `RETOURNEE`. Admin board (`/atelier`): confirmation calls (3 unanswered = cancelled), preparation, shipping to a chosen livreur, cancellation, journal with who did what. Livreur route (`/livreur`): only their parcels, call link, delivered (amount collected, gap flagged), absent (3 = returned), refused. Stock is returned when a parcel comes back.
+- **Model names**: Court 01, Court Daim, Court Noir, Canvas 74, Atelier Mid, Mid Hiver, Duo High, Runner 08, Ripstop 09, Stride 10, Casquette Six Pans. URLs and image files renamed. localStorage moved to the `v2` prefix so old data with old ids is ignored.
+- **Scrollbars**: a drafting ruler, with ticks every 8 px, a marked tick every 40 px, and an ink thumb that turns teal on hover. A thin version is used in the cart drawer. Firefox gets `scrollbar-color`.
+- **Motion**: route changes fade (View Transitions API); the product photo grows from the catalogue card into the product page (shared element); an order card glides between columns on the admin board, as does a parcel on the livreur route; the login card shakes once on an error; the account menu opens from its button (`@starting-style`). All of it is off under reduced motion.
+- Tests: 53 pass (new: accounts, lockout, open redirect, admin and livreur flows). Checked in the browser at 1440 and 390 px: client order (cash and card), admin confirm, prepare and ship, livreur delivered and absent, a livreur blocked from `/atelier`, no sideways scroll.
+- Not redone: the screenshots in `docs/captures` (and in the deck) still show the old model names.
+
+### Comment l'expliquer au prof
+Le site a maintenant trois types de comptes, comme Darna : le client commande, l'atelier confirme et prépare, le livreur livre et encaisse. Chaque page est protégée par un « guard » qui vérifie le rôle avant de l'ouvrir. Sans serveur, les comptes sont dans le navigateur, mais le mot de passe n'y est jamais écrit : on garde seulement son empreinte. La commande suit une seule table de transitions, de « Validée » jusqu'à « Livrée » ou « Retournée », et chaque action note qui l'a faite. Les animations ont toutes un rôle : montrer d'où vient un élément (la photo qui grandit vers la fiche) ou où il va (la commande qui change de colonne).
+

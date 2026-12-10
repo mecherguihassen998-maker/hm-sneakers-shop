@@ -1,0 +1,106 @@
+<div class="wrap tournee">
+  <header class="tournee__tete">
+    <div>
+      <p class="spec">Espace livreur</p>
+      <h1 class="t-display">Ma tournée</h1>
+    </div>
+    <div class="title-block tournee__cartouche" aria-label="Résumé de la tournée">
+      <div><span>Livreur</span><strong>{{ nom() }}</strong></div>
+      <div><span>Date</span><strong class="num">{{ aujourdhui | date: 'dd.MM.yy' }}</strong></div>
+      <div><span>Colis</span><strong class="num">{{ commandes.tournee().length }}</strong></div>
+      <div><span>À encaisser</span><strong class="num">{{ aEncaisser() | tnd }}</strong></div>
+    </div>
+  </header>
+
+  @if (commandes.tournee().length === 0) {
+    <div class="tournee__vide panel">
+      <app-icone nom="camion" [taille]="28" />
+      <div>
+        <h2 class="t-h3">Aucun colis à livrer.</h2>
+        <p class="muted">Quand l’atelier vous confie une commande, elle apparaît ici avec l’adresse et le montant à encaisser.</p>
+      </div>
+    </div>
+  } @else {
+    <ol class="colis-liste" role="list">
+      @for (c of commandes.tournee(); track c.id; let i = $index) {
+        <li class="colis panel" [style.view-transition-name]="'colis-' + c.id">
+          <header class="colis__tete">
+            <span class="colis__rang num" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+            <div>
+              <h2 class="colis__numero num">{{ c.numero }}</h2>
+              <p class="colis__client">{{ c.adresse.nomComplet }}</p>
+            </div>
+            @if (absences(c) > 0) {
+              <span class="badge badge--warning">Absent ×{{ absences(c) }}</span>
+            }
+          </header>
+
+          <dl class="spec-table colis__infos">
+            <dt>Adresse</dt>
+            <dd>{{ c.adresse.adresse }}, {{ c.adresse.ville }}</dd>
+            <dt>Téléphone</dt>
+            <dd><a class="link link--underlined num" [href]="'tel:+216' + c.adresse.telephone">{{ c.adresse.telephone }}</a></dd>
+            <dt>Articles</dt>
+            <dd>{{ articles(c) }}</dd>
+            <dt>Encaisser</dt>
+            <dd class="colis__montant num">
+              @if (c.modePaiement === 'livraison') {
+                {{ c.total | tnd }} <span class="muted">en espèces</span>
+              } @else {
+                Rien <span class="muted">· payé par carte</span>
+              }
+            </dd>
+          </dl>
+
+          @if (refusOuvert() === c.id) {
+            <div class="colis__confirmer" role="alertdialog" [attr.aria-labelledby]="'refus-' + c.id">
+              <p [id]="'refus-' + c.id">Le client refuse le colis <span class="num">{{ c.numero }}</span> ? Il revient à
+                l’atelier et les articles sont remis en stock.</p>
+              <div class="colis__actions">
+                <button type="button" class="btn btn--danger" (click)="noter(c, 'refus')">Oui, noter le refus</button>
+                <button type="button" class="btn btn--secondary" (click)="refusOuvert.set(null)">Retour</button>
+              </div>
+            </div>
+          } @else {
+            <form class="colis__actions" (submit)="$event.preventDefault(); noter(c, 'livre', montant.value)">
+              <!-- Payé par carte : rien à encaisser, le champ reste caché (valeur 0,000). -->
+              <label class="colis__encaisse" [hidden]="c.modePaiement !== 'livraison'">
+                <span class="spec">Encaissé (DT)</span>
+                <input #montant class="field__input num" inputmode="decimal" [value]="montantEnDinars(c)"
+                  [attr.aria-label]="'Montant encaissé pour ' + c.numero + ', en dinars'" />
+              </label>
+              <button type="submit" class="btn">Livré</button>
+              <button type="button" class="btn btn--secondary" (click)="noter(c, 'absent')">Client absent</button>
+              <button type="button" class="link" (click)="refusOuvert.set(c.id)">Refus du colis</button>
+            </form>
+          }
+        </li>
+      }
+    </ol>
+  }
+
+  <section class="journal" aria-labelledby="titre-journal">
+    <div class="journal__tete">
+      <h2 id="titre-journal" class="t-h3">Passages du jour</h2>
+      <p class="num">Encaissé : <strong>{{ encaisseDuJour() | tnd }}</strong></p>
+    </div>
+    @if (passagesDuJour().length === 0) {
+      <p class="muted">Aucun passage noté aujourd’hui.</p>
+    } @else {
+      <ul class="journal__liste" role="list">
+        @for (entree of passagesDuJour(); track entree.passage.le) {
+          <li>
+            <time class="num" [attr.datetime]="entree.passage.le | date: 'yyyy-MM-ddTHH:mm'">{{ entree.passage.le | date: 'HH:mm' }}</time>
+            <span class="num">{{ entree.commande.numero }}</span>
+            <span>{{ libellesPassage[entree.passage.resultat] }}</span>
+            <span class="num journal__somme">{{ entree.passage.montantEncaisse | tnd }}
+              @if (entree.passage.montantEncaisse !== entree.passage.montantAttendu && entree.passage.resultat === 'livre') {
+                <span class="badge badge--error">Écart</span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

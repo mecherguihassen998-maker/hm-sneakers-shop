@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CommandeService } from '../../core/commande.service';
+import { CompteService } from '../../core/compte.service';
+import { nomComplet } from '../../models/compte.model';
 import { EtapesCommandeComponent } from '../../shared/components/etapes-commande.component';
 import { IconeComponent } from '../../shared/components/icone.component';
 import { RecapPanierComponent } from '../../shared/components/recap-panier.component';
@@ -49,7 +51,10 @@ export class CommandePage {
 
   constructor() {
     const adresse = this.commandes.adresse();
+    const profil = inject(CompteService).profil();
     if (adresse) this.formulaire.setValue({ ...adresse });
+    // Premier achat : le nom et le téléphone du compte sont déjà connus, on ne les redemande pas.
+    else if (profil) this.formulaire.patchValue({ nomComplet: nomComplet(profil), telephone: profil.telephone });
   }
 
   protected erreur(champ: Champ): string | null {

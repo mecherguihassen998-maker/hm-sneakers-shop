@@ -10,7 +10,7 @@
 
 1. **Write in sentences, not keyword lists.** Nano Banana follows descriptive paragraphs better than tag soup. Paste the style block, then the image prompt, in one message.
 2. **Set the aspect ratio in the tool** (the ratio selector) *and* keep the "Aspect ratio" line in the prompt.
-3. **Lock the look with a reference image.** Generate **P-01 Bab Bhar** first. When you are happy with it, attach it to every later *product* prompt and add the line:
+3. **Lock the look with a reference image.** Generate **P-01 Court 01** first. When you are happy with it, attach it to every later *product* prompt and add the line:
    > *Use the attached image only as a style reference: match its backdrop colour, lighting direction, camera height, shadow softness and colour grade exactly. Only the product changes.*
    Do the same for the workshop images: generate **H-01** first, then attach it to every banner and lifestyle prompt.
 4. **Nano Banana has no "negative prompt" field.** The negative list is written as plain sentences at the end of each style block. Keep it.
@@ -63,7 +63,7 @@ The image contains no text, no letters, no numbers, no logos, no brand marks, no
 - **Keep empty:** the **left 50 %** of the frame (plain limewashed wall in soft light) for the headline and buttons. The subject stays in the right half, so that a 4:5 crop of the right side also works on mobile.
 - **Prompt:**
 ```text
-A pair of Bab Bhar low-top sneakers stands on the right half of the worn oak workbench: ivory full-grain leather, almost bare, ivory flat laces, a natural light-brown gum rubber sole visibly stitched all around with cream waxed linen thread. One shoe stands in side profile, the other slightly behind it at an angle. Next to them, a wooden shoe last and a small spool of muted teal waxed thread. The left half of the image is the calm limewashed wall in soft window light, completely empty. Aspect ratio 16:9.
+A pair of Court 01 low-top sneakers stands on the right half of the worn oak workbench: ivory full-grain leather, almost bare, ivory flat laces, a natural light-brown gum rubber sole visibly stitched all around with cream waxed linen thread. One shoe stands in side profile, the other slightly behind it at an angle. Next to them, a wooden shoe last and a small spool of muted teal waxed thread. The left half of the image is the calm limewashed wall in soft window light, completely empty. Aspect ratio 16:9.
 ```
 
 ---
@@ -72,54 +72,54 @@ A pair of Bab Bhar low-top sneakers stands on the right half of the worn oak wor
 
 All: **aspect ratio 4:5 · 1600 × 2000** · folder `public/images/produits/` · keep empty space around the product for the callouts.
 
-### P-01 · Bab Bhar — `bab-bhar.webp`
+### P-01 · Court 01 — `court-01.webp`
 ```text
-A single right low-top sneaker, the Bab Bhar: upper in ivory full-grain leather, almost bare, smooth with a fine natural grain; ivory flat cotton laces; lining in natural calf leather; a natural light-brown gum rubber cupsole stitched all around the upper with cream waxed linen thread, the stitches clearly visible on the sole sidewall. Minimal panels, no logo, no perforations. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right low-top sneaker, the Court 01: upper in ivory full-grain leather, almost bare, smooth with a fine natural grain; ivory flat cotton laces; lining in natural calf leather; a natural light-brown gum rubber cupsole stitched all around the upper with cream waxed linen thread, the stitches clearly visible on the sole sidewall. Minimal panels, no logo, no perforations. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-02 · Kram — `kram.webp`
+### P-02 · Court Daim — `court-daim.webp`
 ```text
-A single right low-top sneaker, the Kram: upper in sand-coloured calf suede with a soft visible nap; a thin cognac leather piping along the heel; sand flat laces; lining in natural cotton canvas; a cream rubber cupsole stitched all around with cream thread. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right low-top sneaker, the Court Daim: upper in sand-coloured calf suede with a soft visible nap; a thin cognac leather piping along the heel; sand flat laces; lining in natural cotton canvas; a cream rubber cupsole stitched all around with cream thread. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-03 · Halfaouine — `halfaouine.webp`
+### P-03 · Court Noir — `court-noir.webp`
 ```text
-A single right low-top sneaker, the Halfaouine: upper in black pebble-grain leather with a tight, even grain; black flat laces; lining in natural calf leather; a cream rubber cupsole stitched all around with cream thread, giving a crisp black-and-cream contrast. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right low-top sneaker, the Court Noir: upper in black pebble-grain leather with a tight, even grain; black flat laces; lining in natural calf leather; a cream rubber cupsole stitched all around with cream thread, giving a crisp black-and-cream contrast. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-04 · Tabarka — `tabarka.webp`
+### P-04 · Canvas 74 — `canvas-74.webp`
 ```text
-A single right low-top sneaker, the Tabarka: upper in thick undyed ecru cotton canvas with a visible weave; forest-green leather reinforcements at the heel counter and around the eyelets; ecru flat laces; a natural light-brown vulcanised gum rubber sole with a thin foxing band. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right low-top sneaker, the Canvas 74: upper in thick undyed ecru cotton canvas with a visible weave; forest-green leather reinforcements at the heel counter and around the eyelets; ecru flat laces; a natural light-brown vulcanised gum rubber sole with a thin foxing band. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-05 · Djerba — `djerba.webp`
+### P-05 · Atelier Mid — `atelier-mid.webp`
 ```text
-A single right high-top sneaker, the Djerba: upper in thick terracotta full-grain leather, the warm earthy colour of sunbaked walls; a padded collar that rises above the ankle; terracotta flat laces; lining in natural calf leather; a natural light-brown gum rubber cupsole stitched all around with cream waxed linen thread. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right high-top sneaker, the Atelier Mid: upper in thick terracotta full-grain leather, the warm earthy colour of sunbaked walls; a padded collar that rises above the ankle; terracotta flat laces; lining in natural calf leather; a natural light-brown gum rubber cupsole stitched all around with cream waxed linen thread. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-06 · Zaghouan — `zaghouan.webp`
+### P-06 · Mid Hiver — `mid-hiver.webp`
 ```text
-A single right high-top sneaker, the Zaghouan: upper in deep chocolate-brown calf suede with a soft nap; a cream boiled-wool lining visible at the collar; honey-coloured waxed round laces; a lugged gum rubber cupsole with a light tread, stitched all around with cream thread. A winter shoe. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right high-top sneaker, the Mid Hiver: upper in deep chocolate-brown calf suede with a soft nap; a cream boiled-wool lining visible at the collar; honey-coloured waxed round laces; a lugged gum rubber cupsole with a light tread, stitched all around with cream thread. A winter shoe. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-07 · Kerkennah — `kerkennah.webp`
+### P-07 · Duo High — `duo-high.webp`
 ```text
-A single right high-top sneaker, the Kerkennah: the toe, vamp and eyelet panel in clean white full-grain leather, the heel panel and the ankle collar in olive-green suede, two materials in clearly separate pieces; white flat laces; lining in natural cotton canvas; a natural light-brown gum rubber cupsole stitched all around with cream thread. Lighter and slimmer than a chunky high-top. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right high-top sneaker, the Duo High: the toe, vamp and eyelet panel in clean white full-grain leather, the heel panel and the ankle collar in olive-green suede, two materials in clearly separate pieces; white flat laces; lining in natural cotton canvas; a natural light-brown gum rubber cupsole stitched all around with cream thread. Lighter and slimmer than a chunky high-top. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-08 · Sahel — `sahel.webp`
+### P-08 · Runner 08 — `runner-08.webp`
 ```text
-A single right running-style sneaker, the Sahel: a breathable beige technical knit upper with a fine visible mesh texture, sand-coloured suede overlays at the toe, eyelet stays and heel; beige flat laces; a light cream foam midsole on top of a thin gum rubber outsole that is stitched to the upper. Low profile, comfortable, no logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right running-style sneaker, the Runner 08: a breathable beige technical knit upper with a fine visible mesh texture, sand-coloured suede overlays at the toe, eyelet stays and heel; beige flat laces; a light cream foam midsole on top of a thin gum rubber outsole that is stitched to the upper. Low profile, comfortable, no logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-09 · Chott — `chott.webp`
+### P-09 · Ripstop 09 — `ripstop-09.webp`
 ```text
-A single right running-style sneaker, the Chott: upper in stone-grey ripstop nylon with a faint grid texture, ochre suede overlays that mark the heel and the toe; stone-grey flat laces; a slim off-white foam midsole and a thin gum rubber outsole stitched to the upper. Low, horizontal lines. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right running-style sneaker, the Ripstop 09: upper in stone-grey ripstop nylon with a faint grid texture, ochre suede overlays that mark the heel and the toe; stone-grey flat laces; a slim off-white foam midsole and a thin gum rubber outsole stitched to the upper. Low, horizontal lines. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
-### P-10 · Cap Bon — `cap-bon.webp`
+### P-10 · Stride 10 — `stride-10.webp`
 ```text
-A single right running-style sneaker, the Cap Bon: a soft sage-green knit upper, sage-green leather reinforcements at the toe, the eyelets and the heel where it wears; sage flat laces; a thick two-density cushioned midsole in off-white and pale sage, on a gum rubber outsole stitched to the upper. The most cushioned shoe of the collection. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
+A single right running-style sneaker, the Stride 10: a soft sage-green knit upper, sage-green leather reinforcements at the toe, the eyelets and the heel where it wears; sage flat laces; a thick two-density cushioned midsole in off-white and pale sage, on a gum rubber outsole stitched to the upper. The most cushioned shoe of the collection. No logo. Lateral side profile, toe pointing left. Aspect ratio 4:5.
 ```
 
 ### P-11 · Sweat Atelier — `sweat-atelier.webp`
@@ -140,10 +140,10 @@ A heavyweight T-shirt, the Tee Semelle, laid perfectly flat and seen from direct
 A work jacket, the Veste Atelier, laid perfectly flat and seen from directly above, buttoned: indigo-blue cotton canvas with a slightly faded, lived-in tone, a simple shirt collar, three patch pockets (two at the hips, one on the left chest), natural corozo buttons in warm beige. A chore-jacket cut. No logo. Aspect ratio 4:5.
 ```
 
-### P-14 · Casquette Médina — `casquette-medina.webp`
+### P-14 · Casquette Six Pans — `casquette-six-pans.webp`
 - **Framing:** side three-quarter view, the cap standing on its own, centred.
 ```text
-A six-panel cap, the Casquette Médina, standing on its own and seen in a three-quarter side view: sand-coloured cotton canvas, a soft curved brim, the back strap closed with a small brass buckle catching the light. No logo, no embroidery. Aspect ratio 4:5.
+A six-panel cap, the Casquette Six Pans, standing on its own and seen in a three-quarter side view: sand-coloured cotton canvas, a soft curved brim, the back strap closed with a small brass buckle catching the light. No logo, no embroidery. Aspect ratio 4:5.
 ```
 
 ### P-15 · Kit d'entretien cuir — `kit-entretien.webp`
@@ -172,16 +172,16 @@ All: **aspect ratio 4:5 · 1600 × 2000** · folder `public/images/produits/` ·
 
 | # | File | Prompt (after the style block) |
 |---|---|---|
-| D-01 | `bab-bhar-detail.webp` | `Close-up of the Bab Bhar low-top sneaker in ivory full-grain leather, three-quarter view from the front-left and slightly above, focused on the cream waxed linen stitching that runs around the natural gum rubber sole and the fine grain of the leather. Aspect ratio 4:5.` |
-| D-02 | `kram-detail.webp` | `Close-up of the Kram low-top sneaker in sand suede, three-quarter view from the back-left and slightly above, focused on the cognac leather piping at the heel, the soft suede nap and the stitched cream sole. Aspect ratio 4:5.` |
-| D-03 | `halfaouine-detail.webp` | `Close-up of the Halfaouine low-top sneaker in black pebble-grain leather, three-quarter view from the front-left and slightly above, focused on the tight leather grain and the contrast of the cream stitched sole. Aspect ratio 4:5.` |
-| D-04 | `tabarka-detail.webp` | `Close-up of the Tabarka low-top sneaker, three-quarter view from the back-left and slightly above, focused on the weave of the ecru cotton canvas meeting the forest-green leather heel reinforcement and the vulcanised gum sole. Aspect ratio 4:5.` |
-| D-05 | `djerba-detail.webp` | `Close-up of the Djerba high-top sneaker in terracotta leather, three-quarter view from the back-left and slightly above, focused on the padded collar, the thick leather and the cream stitching on the gum sole. Aspect ratio 4:5.` |
-| D-06 | `zaghouan-detail.webp` | `Close-up of the Zaghouan high-top sneaker in chocolate suede, seen from above the collar, focused on the cream boiled-wool lining, the honey waxed laces and the suede nap. Aspect ratio 4:5.` |
-| D-07 | `kerkennah-detail.webp` | `Close-up of the Kerkennah high-top sneaker, three-quarter view from the back-left and slightly above, focused on the seam where the white leather meets the olive suede, and the stitched gum sole. Aspect ratio 4:5.` |
-| D-08 | `sahel-detail.webp` | `Close-up of the Sahel running sneaker, three-quarter view from the front-left and slightly above, focused on the beige knit texture, the sand suede toe overlay and the stitch line between the gum outsole and the upper. Aspect ratio 4:5.` |
-| D-09 | `chott-detail.webp` | `Close-up of the Chott running sneaker, three-quarter view from the back-left and slightly above, focused on the ochre suede heel overlay against the stone-grey ripstop nylon grid. Aspect ratio 4:5.` |
-| D-10 | `cap-bon-detail.webp` | `Close-up of the Cap Bon running sneaker, three-quarter view from the back-left and slightly above, focused on the thick two-density off-white and pale sage midsole and the sage leather heel reinforcement. Aspect ratio 4:5.` |
+| D-01 | `court-01-detail.webp` | `Close-up of the Court 01 low-top sneaker in ivory full-grain leather, three-quarter view from the front-left and slightly above, focused on the cream waxed linen stitching that runs around the natural gum rubber sole and the fine grain of the leather. Aspect ratio 4:5.` |
+| D-02 | `court-daim-detail.webp` | `Close-up of the Court Daim low-top sneaker in sand suede, three-quarter view from the back-left and slightly above, focused on the cognac leather piping at the heel, the soft suede nap and the stitched cream sole. Aspect ratio 4:5.` |
+| D-03 | `court-noir-detail.webp` | `Close-up of the Court Noir low-top sneaker in black pebble-grain leather, three-quarter view from the front-left and slightly above, focused on the tight leather grain and the contrast of the cream stitched sole. Aspect ratio 4:5.` |
+| D-04 | `canvas-74-detail.webp` | `Close-up of the Canvas 74 low-top sneaker, three-quarter view from the back-left and slightly above, focused on the weave of the ecru cotton canvas meeting the forest-green leather heel reinforcement and the vulcanised gum sole. Aspect ratio 4:5.` |
+| D-05 | `atelier-mid-detail.webp` | `Close-up of the Atelier Mid high-top sneaker in terracotta leather, three-quarter view from the back-left and slightly above, focused on the padded collar, the thick leather and the cream stitching on the gum sole. Aspect ratio 4:5.` |
+| D-06 | `mid-hiver-detail.webp` | `Close-up of the Mid Hiver high-top sneaker in chocolate suede, seen from above the collar, focused on the cream boiled-wool lining, the honey waxed laces and the suede nap. Aspect ratio 4:5.` |
+| D-07 | `duo-high-detail.webp` | `Close-up of the Duo High high-top sneaker, three-quarter view from the back-left and slightly above, focused on the seam where the white leather meets the olive suede, and the stitched gum sole. Aspect ratio 4:5.` |
+| D-08 | `runner-08-detail.webp` | `Close-up of the Runner 08 running sneaker, three-quarter view from the front-left and slightly above, focused on the beige knit texture, the sand suede toe overlay and the stitch line between the gum outsole and the upper. Aspect ratio 4:5.` |
+| D-09 | `ripstop-09-detail.webp` | `Close-up of the Ripstop 09 running sneaker, three-quarter view from the back-left and slightly above, focused on the ochre suede heel overlay against the stone-grey ripstop nylon grid. Aspect ratio 4:5.` |
+| D-10 | `stride-10-detail.webp` | `Close-up of the Stride 10 running sneaker, three-quarter view from the back-left and slightly above, focused on the thick two-density off-white and pale sage midsole and the sage leather heel reinforcement. Aspect ratio 4:5.` |
 
 ---
 
@@ -191,9 +191,9 @@ All: **aspect ratio 3:1 · 2400 × 800** · folder `public/images/categories/` �
 
 | # | File | Prompt (after the style block) |
 |---|---|---|
-| B-01 | `basses.webp` | `Three low-top sneakers lined up on the oak workbench in the right two thirds of the frame, in side profile, toes pointing left: the Bab Bhar in ivory leather with a gum sole, the Kram in sand suede with a cognac heel piping and a cream sole, the Tabarka in ecru canvas with forest-green leather heel and eyelets. The left third is the empty bench and wall. Aspect ratio 3:1.` |
-| B-02 | `montantes.webp` | `Three high-top sneakers on the oak workbench in the right two thirds of the frame, slightly staggered in depth: the Djerba in terracotta leather, the Zaghouan in chocolate suede with honey laces, the Kerkennah in white leather and olive suede, all on stitched gum soles. The left third is the empty bench and wall. Aspect ratio 3:1.` |
-| B-03 | `runners.webp` | `Three running sneakers on the oak workbench in the right two thirds of the frame, in side profile, toes pointing left: the Sahel in beige knit and sand suede, the Chott in stone-grey nylon with ochre suede, the Cap Bon in sage knit with a thick two-tone sole. The left third is the empty bench and wall. Aspect ratio 3:1.` |
+| B-01 | `basses.webp` | `Three low-top sneakers lined up on the oak workbench in the right two thirds of the frame, in side profile, toes pointing left: the Court 01 in ivory leather with a gum sole, the Court Daim in sand suede with a cognac heel piping and a cream sole, the Canvas 74 in ecru canvas with forest-green leather heel and eyelets. The left third is the empty bench and wall. Aspect ratio 3:1.` |
+| B-02 | `montantes.webp` | `Three high-top sneakers on the oak workbench in the right two thirds of the frame, slightly staggered in depth: the Atelier Mid in terracotta leather, the Mid Hiver in chocolate suede with honey laces, the Duo High in white leather and olive suede, all on stitched gum soles. The left third is the empty bench and wall. Aspect ratio 3:1.` |
+| B-03 | `runners.webp` | `Three running sneakers on the oak workbench in the right two thirds of the frame, in side profile, toes pointing left: the Runner 08 in beige knit and sand suede, the Ripstop 09 in stone-grey nylon with ochre suede, the Stride 10 in sage knit with a thick two-tone sole. The left third is the empty bench and wall. Aspect ratio 3:1.` |
 | B-04 | `vetements.webp` | `On the oak workbench in the right two thirds of the frame: a folded ecru brushed-cotton sweatshirt, a folded tobacco-brown heavyweight T-shirt, an indigo canvas work jacket folded with its corozo buttons visible, and a sand canvas six-panel cap with a brass buckle resting on top. No logos. The left third is the empty bench and wall. Aspect ratio 3:1.` |
 | B-05 | `entretien.webp` | `On the oak workbench in the right two thirds of the frame: a horsehair shoe brush with a beech back, an open tin of colourless balm, a folded cotton cloth, a coil of honey waxed laces and a two-sided suede brush with brass bristles and crepe. The left third is the empty bench and wall. Aspect ratio 3:1.` |
 

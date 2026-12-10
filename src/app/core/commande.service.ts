@@ -1,11 +1,16 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { LIBELLES_ROLE, nomComplet } from '../models/compte.model';
 import {
   AdresseLivraison,
   Commande,
   ModePaiement,
+  ResultatAppel,
+  ResultatPassage,
   StatutCommande,
   TracePaiement,
 } from '../models/commande.model';
+import { Millimes } from '../models/produit.model';
+import { CompteService } from './compte.service';
 import { HORLOGE } from './horloge';
 import { PanierService } from './panier.service';
 import { ProduitService } from './produit.service';
@@ -15,6 +20,9 @@ import { libereLeStock, verifierTransition } from './transitions';
 export const DELAI_PAIEMENT_CARTE_MS = 15 * 60 * 1000;
 export const PLAFOND_PAIEMENT_LIVRAISON = 500_000;
 const PREMIER_NUMERO = 42;
+/** Règles reprises de Darna : 3 appels sans réponse annulent, 3 absences renvoient le colis à l'atelier. */
+export const APPELS_SANS_REPONSE_MAX = 3;
+export const ABSENCES_MAX = 3;
 
 export class CommandeIntrouvableError extends Error {
   constructor(readonly commandeId: string) {
@@ -31,10 +39,11 @@ export class CommandeService {
   private readonly panier = inject(PanierService);
   private readonly produits = inject(ProduitService);
   private readonly stockage = inject(StockageService);
+  private readonly comptes = inject(CompteService);
   private readonly maintenant = inject(HORLOGE);
 
   private readonly commandesSignal = signal<readonly Commande[]>(
-    this.stockage.lire<Commande[]>('commandes', []),
+    this.stockage.lire<Commande[]>('commandes', []).map(completer),
   );
   private readonly adresseSignal = signal<AdresseLivraison | null>(
     this.stockage.lire<AdresseLivraison | null>('adresse', null),
@@ -43,6 +52,16 @@ export class CommandeService {
   readonly commandes = computed(() =>
     [...this.commandesSignal()].sort((a, b) => b.creeLe - a.creeLe),
   );
+  /** Les commandes du client connecté, et seulement les siennes. */
+  readonly commandesDuClient = computed(() => {
+    const id = this.comptes.profil()?.id;
+    return id ? this.commandes().filter((c) => c.clientId === id) : [];
+  });
+  /** La tournée du livreur connecté : les colis expédiés qu'on lui a confiés. */
+  readonly tournee = computed(() => {
+    const id = this.comptes.profil()?.id;
+    return this.commandes().filter((c) => c.statut === 'EXPEDIEE' && c.livreurId === id);
+  });
   readonly adresse = this.adresseSignal.asReadonly();
   readonly paiementLivraisonPossible = computed(
     () => this.panier.total() <= PLAFOND_PAIEMENT_LIVRAISON,
@@ -56,6 +75,11 @@ export class CommandeService {
 
   enregistrerAdresse(adresse: AdresseLivraison): void {
     this.adresseSignal.set(adresse);
+  }
+
+  /** À la déconnexion : la prochaine personne sur cet appareil ne voit pas cette adresse. */
+  oublierAdresse(): void {
+    this.adresseSignal.set(null);
   }
 
   trouver(id: string): Commande | undefined {
@@ -78,13 +102,84 @@ export class CommandeService {
     return commande;
   }
 
-  changerStatut(id: string, vers: StatutCommande): Commande {
+  changerStatut(id: string, vers: StatutCommande, par?: string): Commande {
     const commande = this.exiger(id);
     verifierTransition(commande.statut, vers);
     if (libereLeStock(commande.statut, vers)) this.produits.liberer(commande.lignes);
-    const misAJour = this.avecStatut(commande, vers);
+    const misAJour = this.avecStatut(commande, vers, par);
     this.remplacer(misAJour);
     return misAJour;
+  }
+
+  // ---------- Atelier (admin) -------------------------------------------------------------
+
+  /** Appel de confirmation d'une commande à payer à la livraison. */
+  noterAppel(id: string, resultat: ResultatAppel): Commande {
+    const commande = this.exiger(id);
+    if (commande.statut !== 'A_CONFIRMER') {
+      throw new Error('Seule une commande « À confirmer » reçoit un appel de confirmation.');
+    }
+    const par = this.acteur() ?? 'Atelier';
+    const avecAppel = { ...commande, appels: [...commande.appels, { resultat, le: this.maintenant(), par }] };
+    this.remplacer(avecAppel);
+    if (resultat === 'confirme') return this.changerStatut(id, 'EN_PREPARATION', par);
+    const sansReponse = avecAppel.appels.filter((a) => a.resultat === 'injoignable').length;
+    if (resultat === 'annule' || sansReponse >= APPELS_SANS_REPONSE_MAX) {
+      return this.changerStatut(id, 'ANNULEE', par);
+    }
+    return avecAppel;
+  }
+
+  mettreEnPreparation(id: string): Commande {
+    return this.changerStatut(id, 'EN_PREPARATION', this.acteur());
+  }
+
+  expedier(id: string, livreurId: string): Commande {
+    if (this.comptes.trouver(livreurId)?.role !== 'livreur') {
+      throw new Error('Choisissez un livreur pour ce colis.');
+    }
+    const commande = this.changerStatut(id, 'EXPEDIEE', this.acteur());
+    const confiee = { ...commande, livreurId };
+    this.remplacer(confiee);
+    return confiee;
+  }
+
+  annulerParLAtelier(id: string): Commande {
+    return this.changerStatut(id, 'ANNULEE', this.acteur());
+  }
+
+  // ---------- Livreur ---------------------------------------------------------------------
+
+  /** Ce que le livreur doit encaisser : le total si le client paie à la livraison, rien s'il a payé par carte. */
+  montantAEncaisser(commande: Commande): Millimes {
+    return commande.modePaiement === 'livraison' ? commande.total : 0;
+  }
+
+  /**
+   * Un passage chez le client. « Livré » termine la commande ; un refus ou une troisième absence
+   * renvoie le colis à l'atelier. Le montant encaissé est noté tel que déclaré : un écart est visible
+   * dans l'atelier, il ne change jamais le total de la commande.
+   */
+  enregistrerPassage(id: string, resultat: ResultatPassage, montantEncaisse: Millimes = 0): Commande {
+    const commande = this.exiger(id);
+    const livreurId = this.comptes.profil()?.id;
+    if (commande.statut !== 'EXPEDIEE' || !livreurId || commande.livreurId !== livreurId) {
+      throw new Error('Ce colis n’est plus dans votre tournée : demandez à l’atelier.');
+    }
+    const passage = {
+      resultat,
+      le: this.maintenant(),
+      livreurId,
+      montantAttendu: this.montantAEncaisser(commande),
+      montantEncaisse: resultat === 'livre' ? Math.max(0, Math.round(montantEncaisse)) : 0,
+    };
+    const avecPassage = { ...commande, passages: [...commande.passages, passage] };
+    this.remplacer(avecPassage);
+    const par = this.acteur();
+    if (resultat === 'livre') return this.changerStatut(id, 'LIVREE', par);
+    const absences = avecPassage.passages.filter((p) => p.resultat === 'absent').length;
+    if (resultat === 'refus' || absences >= ABSENCES_MAX) return this.changerStatut(id, 'RETOURNEE', par);
+    return avecPassage;
   }
 
   enregistrerTentative(id: string, trace: TracePaiement): void {
@@ -133,15 +228,23 @@ export class CommandeService {
       tentatives: [],
       expireLe: mode === 'carte' ? creeLe + DELAI_PAIEMENT_CARTE_MS : null,
       historique: [{ statut: 'PANIER', le: creeLe }],
+      clientId: this.comptes.profil()?.id ?? null,
+      livreurId: null,
+      appels: [],
+      passages: [],
     };
   }
 
-  private avecStatut(commande: Commande, statut: StatutCommande): Commande {
-    return {
-      ...commande,
-      statut,
-      historique: [...commande.historique, { statut, le: this.maintenant() }],
-    };
+  private avecStatut(commande: Commande, statut: StatutCommande, par?: string): Commande {
+    const etape = par ? { statut, le: this.maintenant(), par } : { statut, le: this.maintenant() };
+    return { ...commande, statut, historique: [...commande.historique, etape] };
+  }
+
+  /** « Atelier · Amira Ben Ali » : qui a fait l'action, pour le journal de la commande. */
+  private acteur(): string | undefined {
+    const profil = this.comptes.profil();
+    if (!profil || profil.role === 'client') return undefined;
+    return `${LIBELLES_ROLE[profil.role]} · ${nomComplet(profil)}`;
   }
 
   private prochainNumero(creeLe: number): string {
@@ -159,4 +262,15 @@ export class CommandeService {
   private remplacer(commande: Commande): void {
     this.commandesSignal.update((liste) => liste.map((c) => (c.id === commande.id ? commande : c)));
   }
+}
+
+/** Une commande enregistrée avant l'arrivée des comptes reçoit des valeurs vides. */
+function completer(commande: Commande): Commande {
+  return {
+    ...commande,
+    clientId: commande.clientId ?? null,
+    livreurId: commande.livreurId ?? null,
+    appels: commande.appels ?? [],
+    passages: commande.passages ?? [],
+  };
 }
