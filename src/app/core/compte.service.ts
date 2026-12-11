@@ -132,10 +132,27 @@ export class CompteService {
   }
 
   private async creerLesComptesDeDemonstration(): Promise<void> {
+    this.mettreAJourLesNomsDeDemonstration();
     const manquants = COMPTES_DEMO.filter((demo) => !this.emailPris(demo.email));
     if (manquants.length === 0) return;
     const crees = await Promise.all(manquants.map((demo) => this.creer(demo)));
     this.comptes.update((liste) => [...liste, ...crees]);
+  }
+
+  /** Un compte de démonstration déjà enregistré reprend le prénom et le nom de la liste (rien d'autre). */
+  private mettreAJourLesNomsDeDemonstration(): void {
+    const noms = new Map(COMPTES_DEMO.map((demo) => [normaliserEmail(demo.email), demo]));
+    const aRenommer = (compte: Compte) => {
+      const demo = noms.get(compte.email);
+      return demo && (demo.prenom !== compte.prenom || demo.nom !== compte.nom) ? demo : undefined;
+    };
+    if (!this.comptes().some(aRenommer)) return;
+    this.comptes.update((liste) =>
+      liste.map((compte) => {
+        const demo = aRenommer(compte);
+        return demo ? { ...compte, prenom: demo.prenom, nom: demo.nom } : compte;
+      }),
+    );
   }
 
   private async creer(

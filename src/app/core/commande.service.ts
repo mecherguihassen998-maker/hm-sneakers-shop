@@ -254,7 +254,7 @@ export class CommandeService {
     return { ...commande, statut, historique: [...commande.historique, etape] };
   }
 
-  /** « Atelier · Amira Ben Ali » : qui a fait l'action, pour le journal de la commande. */
+  /** « Atelier · Hassen Mechergui » : qui a fait l'action, pour le journal de la commande. */
   private acteur(): string | undefined {
     const profil = this.comptes.profil();
     if (!profil || profil.role === 'client') return undefined;

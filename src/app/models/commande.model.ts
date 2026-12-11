@@ -33,7 +33,7 @@ export interface TracePaiement {
 export interface EtapeHistorique {
   readonly statut: StatutCommande;
   readonly le: number;
-  /** Qui a fait le changement (« Atelier · Amira Ben Ali », « Livreur · Karim »…), absent pour le client. */
+  /** Qui a fait le changement (« Atelier · Hassen Mechergui », « Livreur · Karim »…), absent pour le client. */
   readonly par?: string;
 }
 
