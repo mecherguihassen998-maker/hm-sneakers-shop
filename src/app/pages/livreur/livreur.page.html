@@ -52,8 +52,9 @@
             </dd>
           </dl>
 
+          <div class="bascule">
           @if (refusOuvert() === c.id) {
-            <div class="colis__confirmer" role="alertdialog" [attr.aria-labelledby]="'refus-' + c.id">
+            <div class="colis__confirmer" animate.enter="entree-fondu" animate.leave="sortie-fondu" role="alertdialog" [attr.aria-labelledby]="'refus-' + c.id">
               <p [id]="'refus-' + c.id">Le client refuse le colis <span class="num">{{ c.numero }}</span> ? Il revient à
                 l’atelier et les articles sont remis en stock.</p>
               <div class="colis__actions">
@@ -62,7 +63,7 @@
               </div>
             </div>
           } @else {
-            <form class="colis__actions" (submit)="$event.preventDefault(); noter(c, 'livre', montant.value)">
+            <form class="colis__actions" animate.enter="entree-fondu" animate.leave="sortie-fondu" (submit)="$event.preventDefault(); noter(c, 'livre', montant.value)">
               <!-- Payé par carte : rien à encaisser, le champ reste caché (valeur 0,000). -->
               <label class="colis__encaisse" [hidden]="c.modePaiement !== 'livraison'">
                 <span class="spec">Encaissé (DT)</span>
@@ -74,6 +75,7 @@
               <button type="button" class="link" (click)="refusOuvert.set(c.id)">Refus du colis</button>
             </form>
           }
+          </div>
         </li>
       }
     </ol>

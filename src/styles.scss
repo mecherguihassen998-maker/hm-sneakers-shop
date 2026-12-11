@@ -778,3 +778,56 @@ dd {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   Entrées et sorties. Ce qui apparaît repart par le même chemin : un fondu enchaîné,
+   accroché par Angular (animate.enter / animate.leave) aux blocs @if et @for.
+   Moins d'animations demandé : plus de mouvement, seulement le fondu.
+   ========================================================================== */
+
+.entree-fondu { animation: fondu-entree var(--dur-fast) var(--ease-out-quart) both; }
+.sortie-fondu { animation: fondu-sortie var(--dur-fast) var(--ease-exit) both; pointer-events: none; }
+.entree-menu { animation: menu-entree var(--dur-fast) var(--ease-out-quart) both; }
+.sortie-menu { animation: menu-sortie 120ms var(--ease-exit) both; pointer-events: none; }
+.entree-pastille { animation: pastille-entree var(--dur-fast) var(--ease-out-quart) both; }
+.sortie-pastille { animation: pastille-sortie 120ms var(--ease-exit) both; }
+.sortie-ligne { animation: ligne-sortie var(--dur-base) var(--ease-exit) both; pointer-events: none; }
+
+/* Deux états au même endroit (lien ↔ confirmation) : ils se superposent pendant le fondu. */
+.bascule { display: grid; }
+.bascule > * { grid-area: 1 / 1; }
+
+@keyframes fondu-entree { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes fondu-sortie { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes menu-entree { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@keyframes menu-sortie { to { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@keyframes pastille-entree { from { opacity: 0; transform: scale(0.6); } }
+@keyframes pastille-sortie { to { opacity: 0; transform: scale(0.6); } }
+@keyframes ligne-sortie { to { opacity: 0; transform: translateX(16px); } }
+@keyframes fondu-seul-entree { from { opacity: 0; } }
+@keyframes fondu-seul-sortie { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .entree-fondu, .entree-menu, .entree-pastille { animation-name: fondu-seul-entree; }
+  .sortie-fondu, .sortie-menu, .sortie-pastille, .sortie-ligne { animation-name: fondu-seul-sortie; }
+}
+
+/* « Détails et journal » : le contenu se déplie et se replie (navigateurs récents). */
+details::details-content {
+  opacity: 0;
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    opacity var(--dur-fast) var(--ease-out-quart),
+    block-size var(--dur-base) var(--ease-out-quart),
+    content-visibility var(--dur-base) allow-discrete;
+}
+details[open]::details-content {
+  opacity: 1;
+  block-size: auto;
+}
+:root { interpolate-size: allow-keywords; }
+@media (prefers-reduced-motion: reduce) {
+  details::details-content { transition-property: opacity, content-visibility; }
+}

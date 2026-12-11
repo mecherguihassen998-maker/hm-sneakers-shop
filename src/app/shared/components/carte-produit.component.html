@@ -13,7 +13,10 @@
     </div>
   </a>
   <div class="carte__action">
-    @if (epuise()) {
+    @if (!peutAcheter()) {
+      <a class="btn btn--secondary btn--block" [routerLink]="['/produit', produit().id]"
+        [attr.aria-label]="'Voir la fiche de la ' + produit().nom">Voir la fiche</a>
+    } @else if (epuise()) {
       <button type="button" class="btn btn--secondary btn--block" disabled>Épuisé</button>
     } @else if (sneaker()) {
       <a class="btn btn--secondary btn--block" [routerLink]="['/produit', produit().id]"

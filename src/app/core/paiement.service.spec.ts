@@ -2,7 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PRODUITS } from '../data/produits.data';
 import { Commande } from '../models/commande.model';
+import { MOT_DE_PASSE_DEMO } from '../data/comptes-demo.data';
 import { CommandeService, DELAI_PAIEMENT_CARTE_MS } from './commande.service';
+import { CompteService } from './compte.service';
 import { HORLOGE } from './horloge';
 import { DUREE_VERIFICATION_MS, PaiementService } from './paiement.service';
 import { PanierService } from './panier.service';
@@ -18,7 +20,7 @@ describe('PaiementService', () => {
   let produits: ProduitService;
   let commande: Commande;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.clear();
     maintenant = Date.UTC(2026, 11, 10, 10, 0);
     TestBed.configureTestingModule({
@@ -27,6 +29,9 @@ describe('PaiementService', () => {
         { provide: DUREE_VERIFICATION_MS, useValue: 0 },
       ],
     });
+    const comptes = TestBed.inject(CompteService);
+    await comptes.pret;
+    await comptes.connecter('client@hm-sneakers.example', MOT_DE_PASSE_DEMO);
     paiement = TestBed.inject(PaiementService);
     commandes = TestBed.inject(CommandeService);
     produits = TestBed.inject(ProduitService);

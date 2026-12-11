@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CompteService } from '../../core/compte.service';
 import { ProduitService } from '../../core/produit.service';
 import { Produit, estUneSneaker } from '../../models/produit.model';
 import { TndPipe } from '../pipes/tnd.pipe';
@@ -18,6 +19,7 @@ import { EtiquetteStockComponent } from './etiquette-stock.component';
 })
 export class CarteProduitComponent {
   private readonly produits = inject(ProduitService);
+  protected readonly peutAcheter = inject(CompteService).peutAcheter;
   readonly produit = input.required<Produit>();
   readonly prioritaire = input(false);
   readonly ajouter = output<Produit>();

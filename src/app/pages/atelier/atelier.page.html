@@ -78,8 +78,9 @@
               }
 
               @if (col.id === 'preparer' || col.id === 'preparation' || col.id === 'confirmer') {
+                <div class="bascule">
                 @if (annulationOuverte() === c.id) {
-                  <div class="carte-cmd__confirmer" role="alertdialog" [attr.aria-labelledby]="'annul-' + c.id">
+                  <div class="carte-cmd__confirmer" animate.enter="entree-fondu" animate.leave="sortie-fondu" role="alertdialog" [attr.aria-labelledby]="'annul-' + c.id">
                     <p [id]="'annul-' + c.id" class="t-small">Annuler <span class="num">{{ c.numero }}</span> ? Les articles reviennent
                       en stock.@if (c.modePaiement === 'carte') { Le client serait remboursé (simulation).}</p>
                     <div class="carte-cmd__actions">
@@ -88,8 +89,9 @@
                     </div>
                   </div>
                 } @else if (col.id !== 'confirmer') {
-                  <button type="button" class="link carte-cmd__annuler" (click)="annulationOuverte.set(c.id)">Annuler la commande</button>
+                  <button type="button" class="link carte-cmd__annuler" animate.enter="entree-fondu" animate.leave="sortie-fondu" (click)="annulationOuverte.set(c.id)">Annuler la commande</button>
                 }
+                </div>
               }
 
               <details class="carte-cmd__details">

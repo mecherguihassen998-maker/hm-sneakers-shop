@@ -43,7 +43,11 @@
           </div>
         }
 
-        @if (epuise()) {
+        @if (!peutAcheter()) {
+          <div class="achat__epuise">
+            <p class="muted">{{ messageAchatReserve }} Connectez-vous avec un compte client pour acheter ce modèle.</p>
+          </div>
+        } @else if (epuise()) {
           <div class="achat__epuise">
             <button type="button" class="btn btn--large btn--block" disabled>Épuisé</button>
             <p class="muted">Cette série est vendue. Elle ne sera pas rééditée.</p>
@@ -63,7 +67,7 @@
                 }
               </div>
               @if (erreurTaille()) {
-                <p id="erreur-taille" class="field__error" role="alert">
+                <p id="erreur-taille" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu" role="alert">
                   <app-icone nom="alerte" [taille]="16" /> Choisissez votre pointure.</p>
               }
             </fieldset>

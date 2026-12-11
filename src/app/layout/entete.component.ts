@@ -48,7 +48,7 @@ import { IconeComponent } from '../shared/components/icone.component';
               <span class="compte__initiales" aria-hidden="true">{{ initiales() }}</span>
             </button>
             @if (menuOuvert()) {
-              <div id="menu-compte" class="compte__menu" role="group" aria-label="Mon compte">
+              <div id="menu-compte" class="compte__menu" animate.enter="entree-menu" animate.leave="sortie-menu" role="group" aria-label="Mon compte">
                 <p class="compte__nom">{{ nom() }}</p>
                 <p class="compte__mail num">{{ profil.email }}</p>
                 <span class="badge" [class.badge--action]="profil.role === 'admin'"
@@ -62,13 +62,15 @@ import { IconeComponent } from '../shared/components/icone.component';
           <a routerLink="/connexion" class="connexion" aria-label="Connexion" routerLinkActive="actif" ariaCurrentWhenActive="page">
             <app-icone nom="compte" [taille]="20" /><span class="connexion__texte">Connexion</span></a>
         }
-        <button type="button" class="panier-btn" [attr.aria-label]="libellePanier()"
-          (click)="tiroir.ouvrir()">
-          <app-icone nom="sac" [taille]="22" />
-          @if (panier.nombreArticles() > 0) {
-            <span #compte class="panier-btn__compte num" aria-hidden="true">{{ panier.nombreArticles() }}</span>
-          }
-        </button>
+        @if (comptes.peutAcheter()) {
+          <button type="button" class="panier-btn" [attr.aria-label]="libellePanier()"
+            (click)="tiroir.ouvrir()">
+            <app-icone nom="sac" [taille]="22" />
+            @if (panier.nombreArticles() > 0) {
+              <span #compte class="panier-btn__compte num" animate.enter="entree-pastille" animate.leave="sortie-pastille" aria-hidden="true">{{ panier.nombreArticles() }}</span>
+            }
+          </button>
+        }
       </div>
     </header>
   `,

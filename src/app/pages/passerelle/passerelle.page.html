@@ -24,7 +24,7 @@
 
       @switch (etat()) {
         @case ('verification') {
-          <div class="etat" role="status" aria-live="polite">
+          <div class="etat" animate.enter="entree-fondu" role="status" aria-live="polite">
             <span class="roue" aria-hidden="true"></span>
             <p class="etat__titre">Paiement en cours de vérification…</p>
             <p class="etat__texte">Ne fermez pas cette page.</p>
@@ -32,14 +32,14 @@
           </div>
         }
         @case ('acceptee') {
-          <div class="etat etat--ok" role="status" aria-live="polite">
+          <div class="etat etat--ok" animate.enter="entree-fondu" role="status" aria-live="polite">
             <span class="pastille pastille--ok" aria-hidden="true"><app-icone nom="coche" [taille]="22" [epaisseur]="2.2" /></span>
             <p class="etat__titre">Paiement accepté</p>
             <p class="etat__texte">Carte •••• {{ derniersChiffres() }}. Retour à la boutique…</p>
           </div>
         }
         @case ('refusee') {
-          <div class="etat etat--ko" role="alert">
+          <div class="etat etat--ko" animate.enter="entree-fondu" role="alert">
             <span class="pastille pastille--ko" aria-hidden="true"><app-icone nom="fermer" [taille]="20" [epaisseur]="2.2" /></span>
             <p class="etat__titre">Paiement refusé</p>
             <p class="etat__texte">Votre banque a refusé la transaction. Aucun montant n’a été débité. Vérifiez la
@@ -48,7 +48,7 @@
           </div>
         }
         @case ('expiree') {
-          <div class="etat etat--ko" role="alert">
+          <div class="etat etat--ko" animate.enter="entree-fondu" role="alert">
             <p class="etat__titre">Session expirée</p>
             <p class="etat__texte">Le délai de 15 minutes est dépassé. Votre commande a été annulée et les articles
               ont été remis en stock.</p>
@@ -62,7 +62,7 @@
               <input id="numero" class="mono" formControlName="numero" inputmode="numeric" autocomplete="cc-number"
                 placeholder="1234 5678 9012 3456" maxlength="19" (input)="formaterNumero($event)"
                 [attr.aria-invalid]="!!erreur('numero')" [attr.aria-describedby]="erreur('numero') ? 'e-numero' : null" />
-              @if (erreur('numero'); as m) { <p id="e-numero" class="champ__erreur">{{ m }}</p> }
+              @if (erreur('numero'); as m) { <p id="e-numero" class="champ__erreur" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ m }}</p> }
             </div>
             <div class="carte__duo">
               <div class="champ">
@@ -71,14 +71,14 @@
                   autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" (input)="formaterExpiration($event)"
                   [attr.aria-invalid]="!!erreur('expiration')"
                   [attr.aria-describedby]="erreur('expiration') ? 'e-exp' : null" />
-                @if (erreur('expiration'); as m) { <p id="e-exp" class="champ__erreur">{{ m }}</p> }
+                @if (erreur('expiration'); as m) { <p id="e-exp" class="champ__erreur" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ m }}</p> }
               </div>
               <div class="champ">
                 <label for="cvv">Cryptogramme (CVV)</label>
                 <input id="cvv" class="mono" formControlName="cvv" inputmode="numeric" autocomplete="cc-csc"
                   placeholder="3 chiffres" maxlength="3" [attr.aria-invalid]="!!erreur('cvv')"
                   [attr.aria-describedby]="erreur('cvv') ? 'e-cvv' : null" />
-                @if (erreur('cvv'); as m) { <p id="e-cvv" class="champ__erreur">{{ m }}</p> }
+                @if (erreur('cvv'); as m) { <p id="e-cvv" class="champ__erreur" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ m }}</p> }
               </div>
             </div>
             <button type="submit" class="bouton bouton--payer">Payer {{ c.total | tnd }}</button>

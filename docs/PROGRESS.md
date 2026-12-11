@@ -156,3 +156,17 @@ La présentation suit le chemin d'une commande : on voit d'abord ce que voit le 
 ### Comment l'expliquer au prof
 Le site a maintenant trois types de comptes, comme Darna : le client commande, l'atelier confirme et prépare, le livreur livre et encaisse. Chaque page est protégée par un « guard » qui vérifie le rôle avant de l'ouvrir. Sans serveur, les comptes sont dans le navigateur, mais le mot de passe n'y est jamais écrit : on garde seulement son empreinte. La commande suit une seule table de transitions, de « Validée » jusqu'à « Livrée » ou « Retournée », et chaque action note qui l'a faite. Les animations ont toutes un rôle : montrer d'où vient un élément (la photo qui grandit vers la fiche) ou où il va (la commande qui change de colonne).
 
+
+## Phase 11 — Roles enforced everywhere, exit animations (2026-12-11)
+
+**Requested by the student:** each account must only do its own job (a livreur could add a shoe to the cart), every animation needs an exit, run a Claude Security check, then publish.
+
+**Result:**
+- **Roles enforced in the actions, not only on the routes** (`core/commande.service.ts`, `core/panier.service.ts`): ordering and cancelling need a client account (and only your own order); calls, preparation, shipping and cancelling on the board need the atelier; a passage needs the livreur who has the parcel. A forbidden call throws an error, even if someone calls the service directly.
+- **Staff cannot buy**: `CompteService.peutAcheter` is true only for a visitor or a client. The cart button, "Ajouter au panier" (product card and product page) are hidden for atelier and livreur accounts; the product page explains why. A staff login empties the cart, and `/panier`, `/commande`, `/passerelle` are guarded (`acheteursSeulement`, `clientRequis`).
+- **Every animation has an exit** (Angular `animate.enter` / `animate.leave`, classes in `styles.scss`): the account menu closes the way it opened, the cart count badge shrinks away, the cancel and refusal confirmations cross-dissolve with their link in the same spot, error messages fade out when fixed, a removed cart line slides out, "Détails et journal" folds back. Under reduced motion only the fade remains.
+- **Security**: the Claude Security scan could not run in this environment (it needs the Workflow tool, which is not enabled here). The role checks above close the main hole found by hand: actions reachable by the wrong account.
+- Tests: 57 pass (new: livreur and atelier cannot fill a cart or order, a staff login empties the cart, a client cannot do atelier or livreur actions, a client cannot cancel another client's order). Checked in the browser: Karim sees no cart and no buy button, `/panier` sends him back to his route with a message, the menu exit plays, a visitor can still add to the cart.
+
+### Comment l'expliquer au prof
+Cacher un bouton ne suffit pas : quelqu'un peut appeler le code directement. Donc chaque action vérifie elle-même le rôle du compte connecté, en plus des « guards » sur les pages. Un livreur ne voit plus de panier, et même s'il essaie, le service refuse. Pour les animations, chaque élément qui apparaît repart par le même chemin, avec un fondu : on comprend ce qui vient de se fermer au lieu de le voir disparaître d'un coup.

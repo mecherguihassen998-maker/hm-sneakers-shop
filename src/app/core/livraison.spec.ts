@@ -104,4 +104,42 @@ describe('Atelier et livreur', () => {
     expect(() => commandes.expedier(commande.id, comptes.profil()!.id)).toThrow('Choisissez un livreur');
     expect(() => commandes.changerStatut(commande.id, 'LIVREE')).toThrow('« En préparation »');
   });
+
+  it('un livreur ou l’atelier ne peut ni remplir un panier ni commander', async () => {
+    await seConnecter('livreur.karim@hm-sneakers.example');
+    const panier = TestBed.inject(PanierService);
+    const produit = PRODUITS.find((p) => p.id === 'court-01')!;
+    expect(() => panier.ajouter(produit, 42, 1)).toThrow('ne passent pas de commande');
+    expect(() => commandes.creerDepuisLePanier('livraison')).toThrow('Seul un compte client');
+    await seConnecter('atelier@hm-sneakers.example');
+    expect(() => panier.ajouter(produit, 42, 1)).toThrow('ne passent pas de commande');
+  });
+
+  it('vide le panier d’un visiteur quand un livreur se connecte', async () => {
+    comptes.deconnecter();
+    const panier = TestBed.inject(PanierService);
+    panier.ajouter(PRODUITS.find((p) => p.id === 'court-01')!, 42, 1);
+    expect(panier.estVide()).toBe(false);
+    await seConnecter('livreur.sami@hm-sneakers.example');
+    TestBed.tick();
+    expect(panier.estVide()).toBe(true);
+  });
+
+  it('un client ne fait pas le travail de l’atelier ni du livreur', async () => {
+    const commande = await commander('livraison');
+    expect(() => commandes.noterAppel(commande.id, 'confirme')).toThrow('réservée à l’atelier');
+    expect(() => commandes.annulerParLAtelier(commande.id)).toThrow('réservée à l’atelier');
+    expect(() => commandes.enregistrerPassage(commande.id, 'livre', commande.total)).toThrow('réservée au livreur');
+    await seConnecter('livreur.karim@hm-sneakers.example');
+    expect(() => commandes.mettreEnPreparation(commande.id)).toThrow('réservée à l’atelier');
+    expect(() => commandes.annuler(commande.id)).toThrow('Seul un compte client');
+  });
+
+  it('un client n’annule pas la commande d’un autre client', async () => {
+    const commande = await commander('livraison');
+    comptes.deconnecter();
+    await comptes.inscrire({ prenom: 'Sonia', nom: 'Mrad', email: 'sonia@exemple.tn', telephone: '98123456', motDePasse: 'semelle2026' });
+    expect(() => commandes.annuler(commande.id)).toThrow();
+    expect(commandes.trouver(commande.id)!.statut).toBe('A_CONFIRMER');
+  });
 });

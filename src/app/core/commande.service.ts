@@ -1,5 +1,5 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import { LIBELLES_ROLE, nomComplet } from '../models/compte.model';
+import { LIBELLES_ROLE, Profil, Role, nomComplet } from '../models/compte.model';
 import {
   AdresseLivraison,
   Commande,
@@ -16,6 +16,12 @@ import { PanierService } from './panier.service';
 import { ProduitService } from './produit.service';
 import { StockageService } from './stockage.service';
 import { libereLeStock, verifierTransition } from './transitions';
+
+const MESSAGES_ROLE: Readonly<Record<Role, string>> = {
+  client: 'Seul un compte client peut commander ou annuler ses commandes.',
+  admin: 'Action réservée à l’atelier.',
+  livreur: 'Action réservée au livreur de ce colis.',
+};
 
 export const DELAI_PAIEMENT_CARTE_MS = 15 * 60 * 1000;
 export const PLAFOND_PAIEMENT_LIVRAISON = 500_000;
@@ -88,6 +94,7 @@ export class CommandeService {
 
   /** Transforme le panier en commande, réserve le stock, puis vide le panier. */
   creerDepuisLePanier(mode: ModePaiement): Commande {
+    this.exigerRole('client');
     const adresse = this.adresseSignal();
     if (!adresse) throw new Error('Adresse de livraison manquante.');
     if (mode === 'livraison' && !this.paiementLivraisonPossible()) {
@@ -115,6 +122,7 @@ export class CommandeService {
 
   /** Appel de confirmation d'une commande à payer à la livraison. */
   noterAppel(id: string, resultat: ResultatAppel): Commande {
+    this.exigerRole('admin');
     const commande = this.exiger(id);
     if (commande.statut !== 'A_CONFIRMER') {
       throw new Error('Seule une commande « À confirmer » reçoit un appel de confirmation.');
@@ -131,10 +139,12 @@ export class CommandeService {
   }
 
   mettreEnPreparation(id: string): Commande {
+    this.exigerRole('admin');
     return this.changerStatut(id, 'EN_PREPARATION', this.acteur());
   }
 
   expedier(id: string, livreurId: string): Commande {
+    this.exigerRole('admin');
     if (this.comptes.trouver(livreurId)?.role !== 'livreur') {
       throw new Error('Choisissez un livreur pour ce colis.');
     }
@@ -145,6 +155,7 @@ export class CommandeService {
   }
 
   annulerParLAtelier(id: string): Commande {
+    this.exigerRole('admin');
     return this.changerStatut(id, 'ANNULEE', this.acteur());
   }
 
@@ -161,9 +172,9 @@ export class CommandeService {
    * dans l'atelier, il ne change jamais le total de la commande.
    */
   enregistrerPassage(id: string, resultat: ResultatPassage, montantEncaisse: Millimes = 0): Commande {
+    const livreurId = this.exigerRole('livreur').id;
     const commande = this.exiger(id);
-    const livreurId = this.comptes.profil()?.id;
-    if (commande.statut !== 'EXPEDIEE' || !livreurId || commande.livreurId !== livreurId) {
+    if (commande.statut !== 'EXPEDIEE' || commande.livreurId !== livreurId) {
       throw new Error('Ce colis n’est plus dans votre tournée : demandez à l’atelier.');
     }
     const passage = {
@@ -187,7 +198,10 @@ export class CommandeService {
     this.remplacer({ ...commande, tentatives: [...commande.tentatives, trace] });
   }
 
+  /** Annulation par le client, seulement pour une de ses commandes. */
   annuler(id: string): Commande {
+    const client = this.exigerRole('client');
+    if (this.exiger(id).clientId !== client.id) throw new CommandeIntrouvableError(id);
     return this.changerStatut(id, 'ANNULEE');
   }
 
@@ -251,6 +265,16 @@ export class CommandeService {
     const annee = new Date(creeLe).getFullYear();
     const rang = PREMIER_NUMERO + this.commandesSignal().length;
     return `HM-${annee}-${String(rang).padStart(4, '0')}`;
+  }
+
+  /**
+   * Chaque action vérifie le rôle de la personne connectée, pas seulement la page :
+   * un livreur ne commande pas, un client ne touche pas à l'atelier.
+   */
+  private exigerRole(role: Role): Profil {
+    const profil = this.comptes.profil();
+    if (profil?.role !== role) throw new Error(MESSAGES_ROLE[role]);
+    return profil;
   }
 
   private exiger(id: string): Commande {

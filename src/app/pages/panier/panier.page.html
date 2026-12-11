@@ -11,7 +11,7 @@
     <div class="page__grille">
       <ul class="lignes" role="list">
         @for (ligne of panier.lignes(); track ligne.cle) {
-          <li class="ligne">
+          <li class="ligne" animate.leave="sortie-ligne">
             <a [routerLink]="['/produit', ligne.produitId]" class="ligne__photo">
               <img [src]="ligne.image" [alt]="ligne.nom" width="1600" height="2000" />
             </a>

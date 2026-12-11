@@ -47,3 +47,15 @@ export const invitesSeulement: CanActivateFn = () => {
   const role = comptes.role();
   return role ? inject(Router).createUrlTree([comptes.pageDAccueil(role)]) : true;
 };
+
+/** Panier : visiteurs et clients seulement. L'atelier et les livreurs ne commandent pas. */
+export const acheteursSeulement: CanActivateFn = () => {
+  const comptes = inject(CompteService);
+  const role = comptes.role();
+  if (comptes.peutAcheter() || !role) return true;
+  inject(NotificationService).afficher({
+    titre: 'Le panier est réservé aux clients.',
+    texte: `Vous êtes connecté avec un compte ${LIBELLES_ROLE[role].toLowerCase()}.`,
+  });
+  return inject(Router).createUrlTree([comptes.pageDAccueil(role)]);
+};

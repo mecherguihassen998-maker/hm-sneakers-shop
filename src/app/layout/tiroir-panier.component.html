@@ -19,7 +19,7 @@
     } @else {
       <ul class="tiroir__lignes defilement-fin" role="list">
         @for (ligne of panier.lignes(); track ligne.cle) {
-          <li class="ligne">
+          <li class="ligne" animate.leave="sortie-ligne">
             <img [src]="ligne.image" alt="" width="80" height="100" />
             <div class="ligne__texte">
               <p class="ligne__nom">{{ ligne.nom }}</p>

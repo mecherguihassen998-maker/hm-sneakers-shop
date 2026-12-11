@@ -33,9 +33,9 @@
             </footer>
           }
           @if (commandes.peutEtreAnnulee(c)) {
-            <footer class="commande__pied">
+            <footer class="commande__pied bascule">
               @if (confirmationOuverte() === c.id) {
-                <div class="confirmer" role="alertdialog" [attr.aria-labelledby]="'q-' + c.id">
+                <div class="confirmer" animate.enter="entree-fondu" animate.leave="sortie-fondu" role="alertdialog" [attr.aria-labelledby]="'q-' + c.id">
                   <p [id]="'q-' + c.id">Annuler la commande <span class="num">{{ c.numero }}</span> ? Les articles seront
                     remis en stock.@if (c.statut === 'PAYEE') { Le montant serait remboursé sur la carte se terminant par
                     <span class="num">{{ c.tentatives.at(-1)?.derniersChiffres }}</span> (simulation).}</p>
@@ -46,7 +46,7 @@
                   </div>
                 </div>
               } @else {
-                <button type="button" class="link" (click)="confirmationOuverte.set(c.id)">Annuler la commande</button>
+                <button type="button" class="link" animate.enter="entree-fondu" animate.leave="sortie-fondu" (click)="confirmationOuverte.set(c.id)">Annuler la commande</button>
               }
             </footer>
           }

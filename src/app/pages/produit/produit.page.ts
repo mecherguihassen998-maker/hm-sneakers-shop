@@ -10,7 +10,8 @@ import {
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { NotificationService } from '../../core/notification.service';
-import { PanierService } from '../../core/panier.service';
+import { MESSAGE_ACHAT_RESERVE, PanierService } from '../../core/panier.service';
+import { CompteService } from '../../core/compte.service';
 import { ProduitService } from '../../core/produit.service';
 import { TiroirService } from '../../core/tiroir.service';
 import {
@@ -47,6 +48,8 @@ const DUREE_CONFIRMATION_AJOUT_MS = 1_500;
 export class ProduitPage {
   private readonly produits = inject(ProduitService);
   private readonly panier = inject(PanierService);
+  protected readonly peutAcheter = inject(CompteService).peutAcheter;
+  protected readonly messageAchatReserve = MESSAGE_ACHAT_RESERVE;
   private readonly tiroir = inject(TiroirService);
   private readonly notifications = inject(NotificationService);
   private readonly titre = inject(Title);

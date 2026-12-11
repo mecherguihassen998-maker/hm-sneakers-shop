@@ -14,26 +14,26 @@
         <label class="field__label" for="prenom">Prénom</label>
         <input id="prenom" class="field__input" type="text" formControlName="prenom" autocomplete="given-name" 
           [attr.aria-invalid]="!!erreur('prenom')" [attr.aria-describedby]="erreur('prenom') ? 'e-prenom' : null" />
-        @if (erreur('prenom'); as message) { <p id="e-prenom" class="field__error">{{ message }}</p> }
+        @if (erreur('prenom'); as message) { <p id="e-prenom" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <div class="field">
         <label class="field__label" for="nom">Nom</label>
         <input id="nom" class="field__input" type="text" formControlName="nom" autocomplete="family-name" 
           [attr.aria-invalid]="!!erreur('nom')" [attr.aria-describedby]="erreur('nom') ? 'e-nom' : null" />
-        @if (erreur('nom'); as message) { <p id="e-nom" class="field__error">{{ message }}</p> }
+        @if (erreur('nom'); as message) { <p id="e-nom" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       </div>
       <div class="field">
         <label class="field__label" for="email">Adresse e-mail</label>
         <input id="email" class="field__input" type="email" formControlName="email" autocomplete="email" inputmode="email"
           [attr.aria-invalid]="!!erreur('email')" [attr.aria-describedby]="erreur('email') ? 'e-email' : null" />
-        @if (erreur('email'); as message) { <p id="e-email" class="field__error">{{ message }}</p> }
+        @if (erreur('email'); as message) { <p id="e-email" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <div class="field">
         <label class="field__label" for="telephone">Téléphone (pour la livraison)</label>
         <input id="telephone" class="field__input num" type="text" formControlName="telephone" autocomplete="tel-national" inputmode="tel" placeholder="8 chiffres, ex. 22 123 456"
           [attr.aria-invalid]="!!erreur('telephone')" [attr.aria-describedby]="erreur('telephone') ? 'e-telephone' : null" />
-        @if (erreur('telephone'); as message) { <p id="e-telephone" class="field__error">{{ message }}</p> }
+        @if (erreur('telephone'); as message) { <p id="e-telephone" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <div class="acces__duo">
       <div class="field">
@@ -41,13 +41,13 @@
         <input id="motDePasse" class="field__input" type="password" formControlName="motDePasse" autocomplete="new-password" 
           [attr.aria-invalid]="!!erreur('motDePasse')" [attr.aria-describedby]="erreur('motDePasse') ? 'e-motDePasse' : 'a-motDePasse'" />
         <p id="a-motDePasse" class="field__help">Au moins 8 caractères, dont une lettre et un chiffre.</p>
-        @if (erreur('motDePasse'); as message) { <p id="e-motDePasse" class="field__error">{{ message }}</p> }
+        @if (erreur('motDePasse'); as message) { <p id="e-motDePasse" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <div class="field">
         <label class="field__label" for="confirmation">Confirmer le mot de passe</label>
         <input id="confirmation" class="field__input" type="password" formControlName="confirmation" autocomplete="new-password" 
           [attr.aria-invalid]="!!erreur('confirmation')" [attr.aria-describedby]="erreur('confirmation') ? 'e-confirmation' : null" />
-        @if (erreur('confirmation'); as message) { <p id="e-confirmation" class="field__error">{{ message }}</p> }
+        @if (erreur('confirmation'); as message) { <p id="e-confirmation" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       </div>
       <div class="field">
@@ -56,7 +56,7 @@
             [attr.aria-describedby]="erreur('conditions') ? 'e-conditions' : null" />
           <span>J’ai lu et j’accepte les conditions de vente (site pédagogique : aucune vente réelle).</span>
         </label>
-        @if (erreur('conditions'); as message) { <p id="e-conditions" class="field__error">{{ message }}</p> }
+        @if (erreur('conditions'); as message) { <p id="e-conditions" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <button type="submit" class="btn btn--large btn--block" [disabled]="envoiEnCours()">
         {{ envoiEnCours() ? 'Création…' : 'Créer mon compte' }}</button>

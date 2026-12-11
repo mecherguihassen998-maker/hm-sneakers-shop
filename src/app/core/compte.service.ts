@@ -49,6 +49,11 @@ export class CompteService {
   });
   readonly connecte = computed(() => this.profil() !== null);
   readonly role = computed<Role | null>(() => this.profil()?.role ?? null);
+  /** Un visiteur ou un client peut acheter ; l'atelier et les livreurs, jamais. */
+  readonly peutAcheter = computed(() => {
+    const role = this.role();
+    return role === null || role === 'client';
+  });
   readonly livreurs = computed(() =>
     this.comptes().filter((c) => c.role === 'livreur').map(sansSecret),
   );

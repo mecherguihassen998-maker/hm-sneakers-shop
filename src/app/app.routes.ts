@@ -4,7 +4,7 @@ import {
   commandeValideeGuard,
   panierNonVideGuard,
 } from './core/guards/commande.guards';
-import { adminRequis, clientRequis, invitesSeulement, livreurRequis } from './core/guards/compte.guards';
+import { adminRequis, clientRequis, invitesSeulement, livreurRequis, acheteursSeulement } from './core/guards/compte.guards';
 
 /** Chaque page est chargée à la demande (loadComponent) : le premier écran reste léger. */
 export const routes: Routes = [
@@ -26,24 +26,25 @@ export const routes: Routes = [
   {
     path: 'panier',
     title: 'Votre panier — HM Sneakers Shop',
+    canActivate: [acheteursSeulement],
     loadComponent: () => import('./pages/panier/panier.page').then((m) => m.PanierPage),
   },
   {
     path: 'commande',
     title: 'Livraison — HM Sneakers Shop',
-    canActivate: [panierNonVideGuard, clientRequis],
+    canActivate: [clientRequis, panierNonVideGuard],
     loadComponent: () => import('./pages/commande/commande.page').then((m) => m.CommandePage),
   },
   {
     path: 'paiement',
     title: 'Paiement — HM Sneakers Shop',
-    canActivate: [panierNonVideGuard, clientRequis, adresseRenseigneeGuard],
+    canActivate: [clientRequis, panierNonVideGuard, adresseRenseigneeGuard],
     loadComponent: () => import('./pages/paiement/paiement.page').then((m) => m.PaiementPage),
   },
   {
     path: 'passerelle/:commandeId',
     title: 'Atlas Pay — environnement de test',
-    canActivate: [commandeValideeGuard],
+    canActivate: [clientRequis, commandeValideeGuard],
     loadComponent: () =>
       import('./pages/passerelle/passerelle.page').then((m) => m.PasserellePage),
   },

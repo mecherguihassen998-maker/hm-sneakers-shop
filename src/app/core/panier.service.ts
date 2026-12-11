@@ -6,6 +6,7 @@ import {
   cleDeLigne,
 } from '../models/panier.model';
 import { Millimes, Produit, Taille } from '../models/produit.model';
+import { CompteService } from './compte.service';
 import { ProduitService } from './produit.service';
 import { StockageService } from './stockage.service';
 
@@ -13,6 +14,8 @@ export interface ResultatAjout {
   readonly quantiteAjoutee: number;
   readonly limiteeParLeStock: boolean;
 }
+
+export const MESSAGE_ACHAT_RESERVE = 'Les comptes atelier et livreur ne passent pas de commande.';
 
 /**
  * Le panier est un signal : le compteur du header, les totaux et le tiroir
@@ -22,6 +25,7 @@ export interface ResultatAjout {
 export class PanierService {
   private readonly produits = inject(ProduitService);
   private readonly stockage = inject(StockageService);
+  private readonly comptes = inject(CompteService);
 
   private readonly lignesSignal = signal<readonly LignePanier[]>(
     this.stockage.lire<LignePanier[]>('panier', []),
@@ -46,9 +50,14 @@ export class PanierService {
 
   constructor() {
     effect(() => this.stockage.ecrire('panier', this.lignesSignal()));
+    // Un compte atelier ou livreur qui se connecte ne garde pas le panier d'un visiteur.
+    effect(() => {
+      if (!this.comptes.peutAcheter()) this.lignesSignal.set([]);
+    });
   }
 
   ajouter(produit: Produit, taille: Taille | null, quantite: number): ResultatAjout {
+    if (!this.comptes.peutAcheter()) throw new Error(MESSAGE_ACHAT_RESERVE);
     const cle = cleDeLigne(produit.id, taille);
     const dejaDansLePanier = this.quantiteDuProduit(produit.id);
     const possible = Math.max(0, this.produits.stockDe(produit.id) - dejaDansLePanier);

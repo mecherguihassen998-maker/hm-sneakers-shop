@@ -11,14 +11,14 @@
         <input id="nomComplet" class="field__input" formControlName="nomComplet" autocomplete="name"
           placeholder="Prénom et nom" [attr.aria-invalid]="!!erreur('nomComplet')"
           [attr.aria-describedby]="erreur('nomComplet') ? 'e-nom' : null" />
-        @if (erreur('nomComplet'); as message) { <p id="e-nom" class="field__error">{{ message }}</p> }
+        @if (erreur('nomComplet'); as message) { <p id="e-nom" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <div class="field">
         <label class="field__label" for="adresse">Adresse</label>
         <input id="adresse" class="field__input" formControlName="adresse" autocomplete="street-address"
           placeholder="Rue, numéro, étage" [attr.aria-invalid]="!!erreur('adresse')"
           [attr.aria-describedby]="erreur('adresse') ? 'e-adresse' : null" />
-        @if (erreur('adresse'); as message) { <p id="e-adresse" class="field__error">{{ message }}</p> }
+        @if (erreur('adresse'); as message) { <p id="e-adresse" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
       </div>
       <div class="formulaire__duo">
         <div class="field">
@@ -26,14 +26,14 @@
           <input id="ville" class="field__input" formControlName="ville" autocomplete="address-level2"
             placeholder="Tunis, Sfax, Sousse…" [attr.aria-invalid]="!!erreur('ville')"
             [attr.aria-describedby]="erreur('ville') ? 'e-ville' : null" />
-          @if (erreur('ville'); as message) { <p id="e-ville" class="field__error">{{ message }}</p> }
+          @if (erreur('ville'); as message) { <p id="e-ville" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
         </div>
         <div class="field">
           <label class="field__label" for="telephone">Téléphone</label>
           <input id="telephone" class="field__input num" formControlName="telephone" autocomplete="tel-national"
             inputmode="tel" placeholder="8 chiffres, ex. 22 123 456" [attr.aria-invalid]="!!erreur('telephone')"
             [attr.aria-describedby]="erreur('telephone') ? 'e-tel' : null" />
-          @if (erreur('telephone'); as message) { <p id="e-tel" class="field__error">{{ message }}</p> }
+          @if (erreur('telephone'); as message) { <p id="e-tel" class="field__error" animate.enter="entree-fondu" animate.leave="sortie-fondu">{{ message }}</p> }
         </div>
       </div>
       <div class="formulaire__actions">

@@ -7,7 +7,7 @@
     </header>
     <form class="acces__formulaire" [formGroup]="formulaire" (ngSubmit)="connecter()" novalidate>
       @if (erreur(); as message) {
-        <p class="acces__erreur" role="alert"><app-icone nom="alerte" [taille]="18" /> {{ message }}</p>
+        <p class="acces__erreur" animate.enter="entree-fondu" animate.leave="sortie-fondu" role="alert"><app-icone nom="alerte" [taille]="18" /> {{ message }}</p>
       }
       <div class="field">
         <label class="field__label" for="email">Adresse e-mail</label>
