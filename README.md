@@ -16,9 +16,18 @@ Il faut Node.js 22 ou plus récent.
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm test           # 33 tests unitaires (Vitest)
+npm test           # 62 tests unitaires (Vitest)
 npm run build      # version de production dans dist/
 ```
+
+Avec la base de données SQLite (facultatif, rien à installer), dans un deuxième terminal :
+
+```bash
+npm run serveur    # base SQLite + API sur http://localhost:3000
+npm run base       # affiche le contenu des tables
+```
+
+Sans ce serveur, la boutique marche comme avant avec le `localStorage`. Voir [docs/BASE_DE_DONNEES.md](docs/BASE_DE_DONNEES.md).
 
 ## Ce que fait la boutique
 
@@ -73,7 +82,7 @@ Les 14 cas testés et leurs résultats sont dans [docs/TESTS_PAIEMENT.md](docs/T
 
 ## Limites, dites honnêtement
 
-Tout fonctionne dans le navigateur, sans serveur. Les produits viennent d’un fichier TypeScript ; le panier, le stock et les commandes sont gardés dans le `localStorage`.
+Sur Render, tout fonctionne dans le navigateur, sans serveur. Les produits viennent d’un fichier TypeScript ; le panier, le stock et les commandes sont gardés dans le `localStorage`. En local, `npm run serveur` ajoute une vraie base SQLite (11 tables), qui reste sur l’ordinateur qui la lance.
 Une vraie boutique ne ferait pas confiance à la page pour dire « payé ». Elle attendrait la confirmation signée envoyée par le serveur de la passerelle (*webhook*), vérifierait le montant côté serveur, et garderait le stock dans une base de données partagée par tous les clients.
 Ici, deux navigateurs différents ont chacun leur propre stock, et leurs propres comptes : la connexion est une démonstration, un vrai site vérifie le mot de passe sur son serveur.
 
@@ -96,6 +105,7 @@ Les prix sont stockés en millimes (1 DT = 1000) pour éviter les erreurs d’ar
 - [docs/CONCEPTS_ANGULAR.md](docs/CONCEPTS_ANGULAR.md) : chaque concept Angular utilisé et le fichier où le trouver.
 - [docs/TESTS_PAIEMENT.md](docs/TESTS_PAIEMENT.md) : tests du paiement (OK / Partiel / KO).
 - [docs/PROGRESS.md](docs/PROGRESS.md) : déroulé du projet, phase par phase.
+- [docs/BASE_DE_DONNEES.md](docs/BASE_DE_DONNEES.md) : la base SQLite, ses tables et comment la montrer.
 - [docs/HEBERGEMENT.md](docs/HEBERGEMENT.md) : mise en ligne sur Render et tests en ligne.
 - `presentation/HM-Sneakers-Shop-oral.pptx` : la présentation de l’oral, avec les notes.
 - [DESIGN.md](DESIGN.md) : le système de design « The Tech Pack ».

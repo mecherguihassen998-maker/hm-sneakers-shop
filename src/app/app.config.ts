@@ -1,6 +1,11 @@
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
-import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  LOCALE_ID,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import {
   PreloadAllModules,
   provideRouter,
@@ -10,6 +15,7 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { routes } from './app.routes';
+import { brancherLaBaseDeDonnees } from './core/base-de-donnees';
 
 registerLocaleData(localeFr);
 
@@ -17,6 +23,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     { provide: LOCALE_ID, useValue: 'fr-FR' },
+    // Base SQLite si le serveur tourne (npm run serveur), sinon localStorage seul, comme avant.
+    provideAppInitializer(brancherLaBaseDeDonnees),
     provideRouter(
       routes,
       withComponentInputBinding(),

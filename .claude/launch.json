@@ -4,8 +4,22 @@
     {
       "name": "hm-sneakers",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["ng", "serve", "--port", "4200", "--no-hmr"],
+      "runtimeArgs": [
+        "ng",
+        "serve",
+        "--port",
+        "4200",
+        "--no-hmr"
+      ],
       "port": 4200
+    },
+    {
+      "name": "hm-base",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "server/server.mjs"
+      ],
+      "port": 3000
     }
   ]
 }

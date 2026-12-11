@@ -50,3 +50,6 @@ Thumbs.db
 .impeccable/questions/
 /all pics.zip
 .impeccable/hook.cache.json
+
+# Base SQLite locale (créée par npm run serveur)
+/server/data/
