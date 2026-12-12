@@ -45,11 +45,7 @@ Thumbs.db
 
 # Source photos (157 MB), converted copies live in public/images
 /all pics/
-.playwright-mcp/
-.taste-skill/
-.impeccable/questions/
 /all pics.zip
-.impeccable/hook.cache.json
 
 # Base SQLite locale (créée par npm run serveur)
 /server/data/

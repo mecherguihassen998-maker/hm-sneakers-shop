@@ -73,7 +73,7 @@
 ## 2. Accueil
 
 ### Hero
-- *(No eyebrow above the title: banned by the impeccable craft floor, Phase 2. « Sneakers d'atelier » lives in the subtitle and the page title.)*
+- *(No eyebrow above the title: left out on purpose, to keep the hero quiet. « Sneakers d'atelier » lives in the subtitle and the page title.)*
 - Title: **La rue, avec le soin de l'atelier.**
 - Subtitle: **Des sneakers dessinées à Tunis, cousues en séries numérotées, en cuir tanné en Tunisie.**
 - Primary CTA: **Voir la collection**

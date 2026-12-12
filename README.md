@@ -104,7 +104,6 @@ Les prix sont stockés en millimes (1 DT = 1000) pour éviter les erreurs d’ar
 
 - [docs/CONCEPTS_ANGULAR.md](docs/CONCEPTS_ANGULAR.md) : chaque concept Angular utilisé et le fichier où le trouver.
 - [docs/TESTS_PAIEMENT.md](docs/TESTS_PAIEMENT.md) : tests du paiement (OK / Partiel / KO).
-- [docs/PROGRESS.md](docs/PROGRESS.md) : déroulé du projet, phase par phase.
 - [docs/BASE_DE_DONNEES.md](docs/BASE_DE_DONNEES.md) : la base SQLite, ses tables et comment la montrer.
 - [docs/HEBERGEMENT.md](docs/HEBERGEMENT.md) : mise en ligne sur Render et tests en ligne.
 - `presentation/HM-Sneakers-Shop-oral.pptx` : la présentation de l’oral, avec les notes.

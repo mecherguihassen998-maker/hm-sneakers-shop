@@ -1,7 +1,7 @@
 /* ==========================================================================
    HM Sneakers Shop — design tokens
    World: "The Tech Pack" (footwear factory specification sheets), warm.
-   Palette: putty, black & teal (taste-skill deal putty-black-teal, AA-checked).
+   Palette: putty, black & teal (contrast checked to WCAG AA).
    Type: Mona Sans (display + text, width axis) + Martian Mono (spec data).
    Phase 4 moves this file to src/styles/_tokens.scss unchanged.
    ========================================================================== */
@@ -48,10 +48,9 @@
   --font-spec: "Martian Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
 
   /* ---------- Typography: scale (size / leading / tracking / width) -----
-     Tracking and leading are size-specific (apple-design, web-typography):
-     large type tightens, small type opens up. Display capped at 6rem and
-     tracking floored at -0.04em (impeccable craft floor wins over
-     top-design's 10:1); presence comes from the 112% width axis instead. */
+     Tracking and leading are size-specific: large type tightens, small
+     type opens up. Display capped at 6rem and tracking floored at -0.04em
+     so headings stay readable; presence comes from the 112% width axis. */
   --t-display-xl: clamp(3rem, 1.55rem + 5vw, 6rem);
   --lh-display-xl: 0.92;
   --tr-display-xl: -0.04em;
@@ -96,7 +95,7 @@
   --w-strong: 600;
   --measure: 62ch;
 
-  /* ---------- Spacing (4px base, refactoring-ui) ----------------------- */
+  /* ---------- Spacing (4px base) ---------------------------------------- */
   --s-1: 0.25rem;  /* 4 */
   --s-2: 0.5rem;   /* 8 */
   --s-3: 0.75rem;  /* 12 */
@@ -132,7 +131,7 @@
   --sh-3: 0 2px 4px rgb(40 30 20 / 0.08), 0 18px 40px -12px rgb(40 30 20 / 0.22);
   --sh-4: 0 4px 8px rgb(40 30 20 / 0.10), 0 32px 72px -16px rgb(40 30 20 / 0.32);
 
-  /* ---------- Materials (apple-design: translucency = hierarchy) --------
+  /* ---------- Materials (translucency = hierarchy) ----------------------
      Bigger surface = thicker material. Never stack light glass on light glass. */
   --mat-header-bg: rgb(222 218 211 / 0.72);
   --mat-header-filter: blur(20px) saturate(160%);
@@ -142,7 +141,7 @@
   --mat-drawer-edge: rgb(255 255 255 / 0.5); /* bright top edge, light catching the material */
   --scrim: rgb(10 10 10 / 0.32);
 
-  /* ---------- Motion: easing (custom curves only, top-design) ---------- */
+  /* ---------- Motion: easing (custom curves only) ---------------------- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);     /* entrances */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);    /* UI state changes */
   --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1); /* route-level moves */
